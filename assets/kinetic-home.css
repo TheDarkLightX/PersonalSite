@@ -1,0 +1,46 @@
+/* Home-only integration: preserve the original renderer and bind its ink to the site's monochrome themes. */
+:root {
+  --kinetic-ink: #000000;
+  --kinetic-accent: #000000;
+  --kinetic-witness: #000000;
+}
+[data-theme="dark"] {
+  --kinetic-ink: #ffffff;
+  --kinetic-accent: #ffffff;
+  --kinetic-witness: #ffffff;
+}
+.hero.kinetic-home::before { content: none; }
+.kinetic-home > .kinetic-backdrop { pointer-events: none; }
+[data-kinetic-region][hidden], [data-kinetic-toggle][hidden] { display: none !important; }
+.kinetic-toggle {
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: .75rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.kinetic-witness-preview { margin: 1rem 0 0; min-width: 0; }
+.kinetic-witness-preview .kinetic-stage {
+  height: 260px;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--bg);
+}
+.kinetic-witness-preview figcaption {
+  margin-top: .4rem;
+  font-size: .72rem;
+  color: var(--muted);
+}
+#kinetic-divider { margin-block: 8px 24px; }
+@media (max-width: 680px) {
+  .kinetic-witness-preview .kinetic-stage { height: 290px; }
+}
+@media print {
+  [data-kinetic-region], [data-kinetic-toggle] { display: none !important; }
+}

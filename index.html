@@ -21,6 +21,8 @@
     (function(){try{var s=localStorage.getItem("site-theme");var d=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.setAttribute("data-theme","dark");var m=document.getElementById("meta-theme-color");if(m)m.setAttribute("content",d?"#0a0a0a":"#fafafa");}catch(e){}})();
   </script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="assets/kinetic-geometry.css" />
+  <link rel="stylesheet" href="assets/kinetic-home.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -75,7 +77,8 @@
   </header>
 
   <main id="main">
-    <section class="hero section" style="background-image: url('assets/generated/hero-abstract.webp'); background-size: cover; background-position: center; background-blend-mode: overlay;">
+    <section class="hero section kinetic-section kinetic-home">
+      <dual-lattice-bg id="kinetic-hero" class="kinetic-backdrop" data-kinetic-region hidden aria-hidden="true" period="34" density="0.42" angle="2.4" grid="square" opacity="0.14" fade="radial"></dual-lattice-bg>
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Engineer · philosopher · futurist</p>
@@ -93,6 +96,7 @@
             <a href="case-studies/research-kernel.html"><span>Research Kernel</span><strong>Research memory and evidence</strong></a>
             <a href="writing.html"><span>Writing</span><strong>Tutorials and interactive labs</strong></a>
           </nav>
+          <button class="kinetic-toggle" type="button" data-kinetic-toggle hidden aria-controls="kinetic-hero kinetic-witness kinetic-divider">Hide geometry</button>
         </div>
         <aside class="profile-panel" aria-label="Dana Edwards profile summary">
           <img class="avatar" src="assets/dana-github-avatar.png" alt="Dana Edwards" width="420" height="420" />
@@ -113,6 +117,12 @@
         <div class="ai-attribution-heading">
           <p class="card-topline">Methodology &amp; AI attribution</p>
           <h2 id="ai-attribution-heading">∃AI <span>Existential search</span></h2>
+          <figure id="kinetic-witness" class="kinetic-witness-preview" data-kinetic-region hidden>
+            <div class="kinetic-stage" aria-hidden="true">
+              <harmonic-witness-field period="24" witness-cycle="11" density="0.58" opacity="0.28" fade="radial" interactive="true" crosshair="true"></harmonic-witness-field>
+            </div>
+            <figcaption>Illustrative search animation</figcaption>
+          </figure>
         </div>
         <div class="ai-attribution-body">
           <p>I develop the concepts, requirements, and neurosymbolic workflows. AI agents act as <strong>existential search engines (∃AI)</strong>, exploring possible algorithms, proofs, code, and reasoning loops.</p>
@@ -183,6 +193,9 @@
       </div>
     </section>
 
+    <div id="kinetic-divider" class="kinetic-band" data-kinetic-region hidden aria-hidden="true">
+      <dual-lattice-bg period="40" density="0.55" angle="2.0" grid="hex" opacity="0.16" fade="band" dots="false"></dual-lattice-bg>
+    </div>
     <section id="work" class="section alt">
       <div class="container">
         <div class="section-heading">
@@ -422,6 +435,8 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="assets/kinetic-geometry.bundle.js"></script>
+  <script src="assets/kinetic-home.js"></script>
 </body>
 </html>
 

@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Minimalist Kinetic Geometry Tokens & Layout Helpers
+   Drop into danaedwards.info and map --kinetic-* tokens to your existing palette.
+   ========================================================================== */
+
+:root {
+  --kinetic-ink: #1e242b;
+  --kinetic-accent: #2c4c6b;
+  --kinetic-witness: #0f62fe;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --kinetic-ink: #d4dae3;
+    --kinetic-accent: #7aa2d4;
+    --kinetic-witness: #6ea8ff;
+  }
+}
+
+/* Base custom elements */
+dual-lattice-bg,
+harmonic-witness-field {
+  display: block;
+  width: 100%;
+  height: 100%;
+  contain: layout paint size;
+}
+
+/* 1. Ambient backdrop behind a hero or section container */
+.kinetic-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.kinetic-section > .kinetic-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.kinetic-section > :not(.kinetic-backdrop) {
+  position: relative;
+  z-index: 1;
+}
+
+/* 2. Quiet horizontal phase band between major sections */
+.kinetic-band {
+  position: relative;
+  width: 100%;
+  height: clamp(72px, 10vw, 128px);
+  overflow: hidden;
+  pointer-events: none;
+  margin-block: clamp(2rem, 5vw, 4rem);
+}
+
+/* 3. Framed companion canvas (e.g. beside "exists x in X : P(x)" or lab header) */
+.kinetic-stage {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Elements automatically render a balanced static frame in JS;
+     this rule ensures any CSS transitions also stay calm. */
+  .kinetic-section,
+  .kinetic-band,
+  .kinetic-stage {
+    transition: none;
+  }
+}
