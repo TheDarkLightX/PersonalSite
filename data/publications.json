@@ -1,0 +1,623 @@
+[
+  {
+    "id": "25860219",
+    "title": "Exact Precision Width Spectra for ReLU Interpolation: A Sharp Area Law and Constructive Width Guarantees.",
+    "doi": "10.5281/zenodo.25860219",
+    "date": "2027-01-01",
+    "version": "1",
+    "type": "Preprint",
+    "category": "Neural computation & exact arithmetic",
+    "path": "research/exact-precision-width-spectra-for-relu-interpolation-a-sharp-area-law-and-constructive-width-guarantees.html",
+    "pdf": {
+      "name": "Exact-Precision-Width-Spectra-v1.0.pdf",
+      "url": "https://zenodo.org/api/records/25860219/files/Exact-Precision-Width-Spectra-v1.0.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Exact-Precision-Width-Spectra-v1.0-source.zip",
+        "url": "https://zenodo.org/api/records/25860219/files/Exact-Precision-Width-Spectra-v1.0-source.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "25859184",
+    "title": "A One-Hinge Complexity Boundary for Compositional ReLU Interpolation",
+    "doi": "10.5281/zenodo.25859184",
+    "date": "2027-01-01",
+    "version": "1",
+    "type": "Preprint",
+    "category": "Neural computation & exact arithmetic",
+    "path": "research/a-one-hinge-complexity-boundary-for-compositional-relu-interpolation.html",
+    "pdf": {
+      "name": "One-Hinge-Composition-v1.0.pdf",
+      "url": "https://zenodo.org/api/records/25859184/files/One-Hinge-Composition-v1.0.pdf/content"
+    },
+    "files": [
+      {
+        "name": "One-Hinge-Composition-v1.0-source.zip",
+        "url": "https://zenodo.org/api/records/25859184/files/One-Hinge-Composition-v1.0-source.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "25857143",
+    "title": "A Hardness Boundary for Exact ReLU Interpolation with Two Positive Curvature Phases",
+    "doi": "10.5281/zenodo.25857143",
+    "date": "2027-01-01",
+    "version": "1",
+    "type": "Preprint",
+    "category": "Neural computation & exact arithmetic",
+    "path": "research/a-hardness-boundary-for-exact-relu-interpolation-with-two-positive-curvature-phases.html",
+    "pdf": {
+      "name": "Two-Phase-ReLU-Interpolation-v1.0.pdf",
+      "url": "https://zenodo.org/api/records/25857143/files/Two-Phase-ReLU-Interpolation-v1.0.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Two-Phase-ReLU-Interpolation-v1.0-source.zip",
+        "url": "https://zenodo.org/api/records/25857143/files/Two-Phase-ReLU-Interpolation-v1.0-source.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "25856442",
+    "title": "Exact ReLU Interpolation Beyond Output Rank: Tractability and Sharp Arithmetic Obstructions",
+    "doi": "10.5281/zenodo.25856442",
+    "date": "2027-01-01",
+    "version": "1",
+    "type": "Preprint",
+    "category": "Neural computation & exact arithmetic",
+    "path": "research/exact-relu-interpolation-beyond-output-rank-tractability-and-sharp-arithmetic-obstructions.html",
+    "pdf": {
+      "name": "Exact-ReLU-Interpolation-v1.0.pdf",
+      "url": "https://zenodo.org/api/records/25856442/files/Exact-ReLU-Interpolation-v1.0.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Exact-ReLU-Interpolation-v1.0-source.zip",
+        "url": "https://zenodo.org/api/records/25856442/files/Exact-ReLU-Interpolation-v1.0-source.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "25791793",
+    "title": "Exact Significand Width of Affine Integer Boxes: A Constant-Branch Algorithm in Arbitrary Integer Radices",
+    "doi": "10.5281/zenodo.25791793",
+    "date": "2026-12-30",
+    "version": "1",
+    "type": "Preprint",
+    "category": "Neural computation & exact arithmetic",
+    "path": "research/exact-significand-width-of-affine-integer-boxes-a-constant-branch-algorithm-in-arbitrary-integer-radices.html",
+    "pdf": {
+      "name": "Exact-Significand-Width-of-Affine-Integer-Boxes.pdf",
+      "url": "https://zenodo.org/api/records/25791793/files/Exact-Significand-Width-of-Affine-Integer-Boxes.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Affine-Significand-Width-Supplement.zip",
+        "url": "https://zenodo.org/api/records/25791793/files/Affine-Significand-Width-Supplement.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "25791401",
+    "title": "The Geometry of Exact Dyadic Addition Synthesis: A Sharp Mantissa Boundary and Sparse-Exception Compiler",
+    "doi": "10.5281/zenodo.25791401",
+    "date": "2026-12-30",
+    "version": "1",
+    "type": "Preprint",
+    "category": "Neural computation & exact arithmetic",
+    "path": "research/the-geometry-of-exact-dyadic-addition-synthesis-a-sharp-mantissa-boundary-and-sparse-exception-compiler.html",
+    "pdf": {
+      "name": "The-Geometry-of-Exact-Dyadic-Addition-Synthesis.pdf",
+      "url": "https://zenodo.org/api/records/25791401/files/The-Geometry-of-Exact-Dyadic-Addition-Synthesis.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Dyadic-Addition-Geometry-Supplement.zip",
+        "url": "https://zenodo.org/api/records/25791401/files/Dyadic-Addition-Geometry-Supplement.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "25777945",
+    "title": "Certified Contract-to-Weights Compilation: Representation, Precision, and Robust Composition",
+    "doi": "10.5281/zenodo.25777945",
+    "date": "2026-12-30",
+    "version": null,
+    "type": "Preprint",
+    "category": "Neural computation & exact arithmetic",
+    "path": "research/certified-contract-to-weights-compilation-representation-precision-and-robust-composition.html",
+    "pdf": {
+      "name": "Certified-Contract-to-Weights-Compilation-v1.0.pdf",
+      "url": "https://zenodo.org/api/records/25777945/files/Certified-Contract-to-Weights-Compilation-v1.0.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Certified-Contract-to-Weights-Compilation-v1.0-Technical-Supplement.pdf",
+        "url": "https://zenodo.org/api/records/25777945/files/Certified-Contract-to-Weights-Compilation-v1.0-Technical-Supplement.pdf/content"
+      },
+      {
+        "name": "Certified-Contract-to-Weights-Compilation-v1.0-Proof-Supplement.tar.gz",
+        "url": "https://zenodo.org/api/records/25777945/files/Certified-Contract-to-Weights-Compilation-v1.0-Proof-Supplement.tar.gz/content"
+      }
+    ]
+  },
+  {
+    "id": "25776958",
+    "title": "Exact Minimum-Width Vector ReLU Interpolation: Tractability, Grid Hardness, and Sharp Precision Gaps",
+    "doi": "10.5281/zenodo.25776958",
+    "date": "2026-12-30",
+    "version": "1",
+    "type": "Preprint",
+    "category": "Neural computation & exact arithmetic",
+    "path": "research/exact-minimum-width-vector-relu-interpolation-tractability-grid-hardness-and-sharp-precision-gaps.html",
+    "pdf": {
+      "name": "Exact-Minimum-Width-Vector-ReLU-Paper2-v1.0.pdf",
+      "url": "https://zenodo.org/api/records/25776958/files/Exact-Minimum-Width-Vector-ReLU-Paper2-v1.0.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Exact-Minimum-Width-Vector-ReLU-Paper2-v1.0-Technical-Supplement.pdf",
+        "url": "https://zenodo.org/api/records/25776958/files/Exact-Minimum-Width-Vector-ReLU-Paper2-v1.0-Technical-Supplement.pdf/content"
+      },
+      {
+        "name": "Exact-Minimum-Width-Vector-ReLU-Paper2-v1.0-Proof-Supplement.tar.gz",
+        "url": "https://zenodo.org/api/records/25776958/files/Exact-Minimum-Width-Vector-ReLU-Paper2-v1.0-Proof-Supplement.tar.gz/content"
+      }
+    ]
+  },
+  {
+    "id": "25768475",
+    "title": "Certified Weight-Space Synthesis: Contract-Driven Neural Micromachines",
+    "doi": "10.5281/zenodo.25768475",
+    "date": "2026-12-29",
+    "version": "1.3",
+    "type": "Preprint",
+    "category": "Neural computation & exact arithmetic",
+    "path": "research/certified-weight-space-synthesis-contract-driven-neural-micromachines.html",
+    "pdf": {
+      "name": "Certified-Weight-Space-Synthesis-v1.3.pdf",
+      "url": "https://zenodo.org/api/records/25768475/files/Certified-Weight-Space-Synthesis-v1.3.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Certified-Weight-Space-Lean-Proofs.zip",
+        "url": "https://zenodo.org/api/records/25768475/files/Certified-Weight-Space-Lean-Proofs.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "25644132",
+    "title": "Certified Optimal Extraction for E-Graphs with Effects",
+    "doi": "10.5281/zenodo.25644132",
+    "date": "2026-12-26",
+    "version": "2.1",
+    "type": "Preprint",
+    "category": "Compiler theory & optimization",
+    "path": "research/certified-optimal-extraction-for-e-graphs-with-effects.html",
+    "pdf": {
+      "name": "Edwards-Effects-Extraction.pdf",
+      "url": "https://zenodo.org/api/records/25644132/files/Edwards-Effects-Extraction.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Edwards-Effects-Certificates.zip",
+        "url": "https://zenodo.org/api/records/25644132/files/Edwards-Effects-Certificates.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "25619987",
+    "title": "Certifying Shared-Cost Extraction from E-Graphs",
+    "doi": "10.5281/zenodo.25619987",
+    "date": "2026-12-25",
+    "version": "2.2",
+    "type": "Preprint",
+    "category": "Compiler theory & optimization",
+    "path": "research/certifying-shared-cost-extraction-from-e-graphs.html",
+    "pdf": {
+      "name": "Edwards-DAG-Certificates.pdf",
+      "url": "https://zenodo.org/api/records/25619987/files/Edwards-DAG-Certificates.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Edwards-Planning-Certificates.zip",
+        "url": "https://zenodo.org/api/records/25619987/files/Edwards-Planning-Certificates.zip/content"
+      },
+      {
+        "name": "Edwards-DAG-Certificates-Supplement.zip",
+        "url": "https://zenodo.org/api/records/25619987/files/Edwards-DAG-Certificates-Supplement.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "25586076",
+    "title": "Eleven Gates for a Five-Input Counter with an Encoded Carry",
+    "doi": "10.5281/zenodo.25586076",
+    "date": "2026-12-24",
+    "version": "2",
+    "type": "Preprint",
+    "category": "Compiler theory & optimization",
+    "path": "research/eleven-gates-for-a-five-input-counter-with-an-encoded-carry.html",
+    "pdf": {
+      "name": "Edwards-Encoded-Counter-v2.pdf",
+      "url": "https://zenodo.org/api/records/25586076/files/Edwards-Encoded-Counter-v2.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Edwards-Encoded-Counter-v2-Supplement.zip",
+        "url": "https://zenodo.org/api/records/25586076/files/Edwards-Encoded-Counter-v2-Supplement.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "25551273",
+    "title": "Computational Equivalence of Human Mathematical Reasoning and Recursive Meta-Synthesis",
+    "doi": "10.5281/zenodo.25551273",
+    "date": "2026-12-23",
+    "version": "1.2",
+    "type": "Preprint",
+    "category": "Synthesis & mathematical foundations",
+    "path": "research/computational-equivalence-of-human-mathematical-reasoning-and-recursive-meta-synthesis.html",
+    "pdf": {
+      "name": "RMS-Computational-Equivalence-v1.2.pdf",
+      "url": "https://zenodo.org/api/records/25551273/files/RMS-Computational-Equivalence-v1.2.pdf/content"
+    },
+    "files": [
+      {
+        "name": "RMS-Computational-Equivalence-v1.2-Supplement.zip",
+        "url": "https://zenodo.org/api/records/25551273/files/RMS-Computational-Equivalence-v1.2-Supplement.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "25549513",
+    "title": "Recursive Pattern Language Synthesis",
+    "doi": "10.5281/zenodo.25549513",
+    "date": "2026-12-23",
+    "version": "1",
+    "type": "Preprint",
+    "category": "Synthesis & mathematical foundations",
+    "path": "research/recursive-pattern-language-synthesis.html",
+    "pdf": {
+      "name": "Recursive-Pattern-Language-Synthesis-1.pdf",
+      "url": "https://zenodo.org/api/records/25549513/files/Recursive-Pattern-Language-Synthesis-1.pdf/content"
+    },
+    "files": []
+  },
+  {
+    "id": "25518767",
+    "title": "Certified Witness-Space Synthesis: From a Relation to an Executable Family of Witnesses",
+    "doi": "10.5281/zenodo.25518767",
+    "date": "2026-12-22",
+    "version": null,
+    "type": "Preprint",
+    "category": "Formal methods & software assurance",
+    "path": "research/certified-witness-space-synthesis-from-a-relation-to-an-executable-family-of-witnesses.html",
+    "pdf": {
+      "name": "Certified-Witness-Space-Synthesis-v1.3.pdf",
+      "url": "https://zenodo.org/api/records/25518767/files/Certified-Witness-Space-Synthesis-v1.3.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Certified-Witness-Space-Synthesis-v1.3-Supplement.zip",
+        "url": "https://zenodo.org/api/records/25518767/files/Certified-Witness-Space-Synthesis-v1.3-Supplement.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "25487181",
+    "title": "Running a Tau specification as a function: compute, check, fall back",
+    "doi": "10.5281/zenodo.25487181",
+    "date": "2026-12-21",
+    "version": null,
+    "type": "Report",
+    "category": "Compiler theory & optimization",
+    "path": "research/running-a-tau-specification-as-a-function-compute-check-fall-back.html",
+    "pdf": {
+      "name": "Functional-Steps-in-Tau-v2.pdf",
+      "url": "https://zenodo.org/api/records/25487181/files/Functional-Steps-in-Tau-v2.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Functional-Steps-in-Tau-v2.zip",
+        "url": "https://zenodo.org/api/records/25487181/files/Functional-Steps-in-Tau-v2.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "25426203",
+    "title": "Recursive Meta-Synthesis: A Theory of Self-Funding Invention",
+    "doi": "10.5281/zenodo.25426203",
+    "date": "2026-12-19",
+    "version": null,
+    "type": "Preprint",
+    "category": "Synthesis & mathematical foundations",
+    "path": "research/recursive-meta-synthesis-a-theory-of-self-funding-invention.html",
+    "pdf": {
+      "name": "Recursive-Meta-Synthesis-v4.pdf",
+      "url": "https://zenodo.org/api/records/25426203/files/Recursive-Meta-Synthesis-v4.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Zenodo-RMS-v4.zip",
+        "url": "https://zenodo.org/api/records/25426203/files/Zenodo-RMS-v4.zip/content"
+      },
+      {
+        "name": "RMS-v4-Supplement.zip",
+        "url": "https://zenodo.org/api/records/25426203/files/RMS-v4-Supplement.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "25265633",
+    "title": "Exact payouts and ordered updates in Tau Language",
+    "doi": "10.5281/zenodo.25265633",
+    "date": "2026-12-16",
+    "version": "1",
+    "type": "Report",
+    "category": "Formal methods & software assurance",
+    "path": "research/exact-payouts-and-ordered-updates-in-tau-language.html",
+    "pdf": {
+      "name": "Tau-Guarded-Transitions.pdf",
+      "url": "https://zenodo.org/api/records/25265633/files/Tau-Guarded-Transitions.pdf/content"
+    },
+    "files": []
+  },
+  {
+    "id": "25255637",
+    "title": "Optimal tests for modular affine invariants",
+    "doi": "10.5281/zenodo.25255637",
+    "date": "2026-12-15",
+    "version": "1",
+    "type": "Report",
+    "category": "Formal methods & software assurance",
+    "path": "research/optimal-tests-for-modular-affine-invariants.html",
+    "pdf": {
+      "name": "Tau-Reset-Tests.pdf",
+      "url": "https://zenodo.org/api/records/25255637/files/Tau-Reset-Tests.pdf/content"
+    },
+    "files": []
+  },
+  {
+    "id": "24653330",
+    "title": "SiftProve: exhaustive evidence, exact selection and Lean in one discovery loop",
+    "doi": "10.5281/zenodo.24653330",
+    "date": "2026-11-29",
+    "version": "1",
+    "type": "Preprint",
+    "category": "Synthesis & mathematical foundations",
+    "path": "research/siftprove-exhaustive-evidence-exact-selection-and-lean-in-one-discovery-loop.html",
+    "pdf": {
+      "name": "Edwards-2026-SiftProve-Exhaustive-Evidence-Exact-Selection-and-Lean.pdf",
+      "url": "https://zenodo.org/api/records/24653330/files/Edwards-2026-SiftProve-Exhaustive-Evidence-Exact-Selection-and-Lean.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Edwards-2026-SiftProve-v1.0-proof-bundle.tar.gz",
+        "url": "https://zenodo.org/api/records/24653330/files/Edwards-2026-SiftProve-v1.0-proof-bundle.tar.gz/content"
+      }
+    ]
+  },
+  {
+    "id": "24652825",
+    "title": "Evasiveness thresholds for adaptive nearest-distance probes",
+    "doi": "10.5281/zenodo.24652825",
+    "date": "2026-11-29",
+    "version": "2",
+    "type": "Preprint",
+    "category": "Synthesis & mathematical foundations",
+    "path": "research/evasiveness-thresholds-for-adaptive-nearest-distance-probes.html",
+    "pdf": {
+      "name": "Edwards-2026-Evasiveness-Thresholds-for-Adaptive-Nearest-Distance-Probes-v2.pdf",
+      "url": "https://zenodo.org/api/records/24652825/files/Edwards-2026-Evasiveness-Thresholds-for-Adaptive-Nearest-Distance-Probes-v2.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Edwards-2026-Evasiveness-Thresholds-v2-replay-bundle.tar.gz",
+        "url": "https://zenodo.org/api/records/24652825/files/Edwards-2026-Evasiveness-Thresholds-v2-replay-bundle.tar.gz/content"
+      }
+    ]
+  },
+  {
+    "id": "24628769",
+    "title": "Sifting for Algorithms: Exhaustive Search, Certified Selection and Language-Model Steering",
+    "doi": "10.5281/zenodo.24628769",
+    "date": "2026-11-28",
+    "version": "1.1",
+    "type": "Preprint",
+    "category": "Synthesis & mathematical foundations",
+    "path": "research/sifting-for-algorithms-exhaustive-search-certified-selection-and-language-model-steering.html",
+    "pdf": {
+      "name": "Edwards-2026-Sifting-for-Algorithms-v1.1.pdf",
+      "url": "https://zenodo.org/api/records/24628769/files/Edwards-2026-Sifting-for-Algorithms-v1.1.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Edwards-2026-Sifting-for-Algorithms-v1.1-replay-bundle.tar.gz",
+        "url": "https://zenodo.org/api/records/24628769/files/Edwards-2026-Sifting-for-Algorithms-v1.1-replay-bundle.tar.gz/content"
+      }
+    ]
+  },
+  {
+    "id": "24362754",
+    "title": "Local commutation and its limits: schedule-independence in a controlled-English specification language",
+    "doi": "10.5281/zenodo.24362754",
+    "date": "2026-11-19",
+    "version": "1",
+    "type": "Preprint",
+    "category": "Formal methods & software assurance",
+    "path": "research/local-commutation-and-its-limits-schedule-independence-in-a-controlled-english-specification-language.html",
+    "pdf": {
+      "name": "1-Local-commutation-and-its-limits.pdf",
+      "url": "https://zenodo.org/api/records/24362754/files/1-Local-commutation-and-its-limits.pdf/content"
+    },
+    "files": [
+      {
+        "name": "ZENODO-local-commutation-and-its-limits-20261119.zip",
+        "url": "https://zenodo.org/api/records/24362754/files/ZENODO-local-commutation-and-its-limits-20261119.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "24362596",
+    "title": "Saying \"any\" on purpose: declared choice in a controlled-English specification (short paper)",
+    "doi": "10.5281/zenodo.24362596",
+    "date": "2026-11-19",
+    "version": "1",
+    "type": "Preprint",
+    "category": "Formal methods & software assurance",
+    "path": "research/saying-any-on-purpose-declared-choice-in-a-controlled-english-specification-short-paper.html",
+    "pdf": {
+      "name": "3-Saying-any-on-purpose-short-paper.pdf",
+      "url": "https://zenodo.org/api/records/24362596/files/3-Saying-any-on-purpose-short-paper.pdf/content"
+    },
+    "files": [
+      {
+        "name": "ZENODO-saying-any-on-purpose-short-paper-20261119.zip",
+        "url": "https://zenodo.org/api/records/24362596/files/ZENODO-saying-any-on-purpose-short-paper-20261119.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "24361538",
+    "title": "Saying \"any\" on purpose: declared choice in a controlled-English specification",
+    "doi": "10.5281/zenodo.24361538",
+    "date": "2026-11-19",
+    "version": "1",
+    "type": "Text",
+    "category": "Formal methods & software assurance",
+    "path": "research/saying-any-on-purpose-declared-choice-in-a-controlled-english-specification.html",
+    "pdf": {
+      "name": "2-Saying-any-on-purpose-technical-report.pdf",
+      "url": "https://zenodo.org/api/records/24361538/files/2-Saying-any-on-purpose-technical-report.pdf/content"
+    },
+    "files": [
+      {
+        "name": "ZENODO-saying-any-on-purpose-technical-report-20261119.zip",
+        "url": "https://zenodo.org/api/records/24361538/files/ZENODO-saying-any-on-purpose-technical-report-20261119.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "24296065",
+    "title": "Positive Seeds, Exactness, and Certificates for Operation Search",
+    "doi": "10.5281/zenodo.24296065",
+    "date": "2026-11-17",
+    "version": null,
+    "type": "Preprint",
+    "category": "Synthesis & mathematical foundations",
+    "path": "research/positive-seeds-exactness-and-certificates-for-operation-search.html",
+    "pdf": {
+      "name": "Positive_Seeds_and_Certified_Synthesis-1.pdf",
+      "url": "https://zenodo.org/api/records/24296065/files/Positive_Seeds_and_Certified_Synthesis-1.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Positive_Seeds_Lean_Supplement.zip",
+        "url": "https://zenodo.org/api/records/24296065/files/Positive_Seeds_Lean_Supplement.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "24229220",
+    "title": "Lower Bounds for Join/Union Expressions of Permutations and Hamiltonian Cycles",
+    "doi": "10.5281/zenodo.24229220",
+    "date": "2026-11-14",
+    "version": "1",
+    "type": "Preprint",
+    "category": "Synthesis & mathematical foundations",
+    "path": "research/lower-bounds-for-join-union-expressions-of-permutations-and-hamiltonian-cycles.html",
+    "pdf": {
+      "name": "Edwards-2026-Lower-Bounds-Join-Union-Expressions.pdf",
+      "url": "https://zenodo.org/api/records/24229220/files/Edwards-2026-Lower-Bounds-Join-Union-Expressions.pdf/content"
+    },
+    "files": [
+      {
+        "name": "check.zip",
+        "url": "https://zenodo.org/api/records/24229220/files/check.zip/content"
+      }
+    ]
+  },
+  {
+    "id": "19763921",
+    "title": "What-If Witness Spaces: A Neuro-Symbolic Disaster Loop for Fail-Closed Software Hardening",
+    "doi": "10.5281/zenodo.19763921",
+    "date": "2026-04-25",
+    "version": "1.0",
+    "type": "Text",
+    "category": "Formal methods & software assurance",
+    "path": "research/what-if-witness-spaces-a-neuro-symbolic-disaster-loop-for-fail-closed-software-hardening.html",
+    "pdf": {
+      "name": "NEURO_SYMBOLIC_DISASTER_LOOP.pdf",
+      "url": "https://zenodo.org/api/records/19763921/files/NEURO_SYMBOLIC_DISASTER_LOOP.pdf/content"
+    },
+    "files": []
+  },
+  {
+    "id": "23898054",
+    "title": "How Far Can Layered Lookup Tables Go?",
+    "doi": "10.5281/zenodo.23898054",
+    "date": "2026-11-02",
+    "version": "4",
+    "type": "Text",
+    "category": "Neural computation & exact arithmetic",
+    "path": "research/how-far-can-layered-lookup-tables-go.html",
+    "pdf": {
+      "name": "layered-lookup-tables-v4.pdf",
+      "url": "https://zenodo.org/api/records/23898054/files/layered-lookup-tables-v4.pdf/content"
+    },
+    "files": []
+  },
+  {
+    "id": "23878799",
+    "title": "Neuro-Symbolic Machine-Code Synthesis: Untrusted Palettes, Checked Answers",
+    "doi": "10.5281/zenodo.23878799",
+    "date": "2026-11-02",
+    "version": "1",
+    "type": "Text",
+    "category": "Compiler theory & optimization",
+    "path": "research/neuro-symbolic-machine-code-synthesis-untrusted-palettes-checked-answers.html",
+    "pdf": {
+      "name": "Edwards-2026-Neuro-Symbolic-Machine-Code-Synthesis.pdf",
+      "url": "https://zenodo.org/api/records/23878799/files/Edwards-2026-Neuro-Symbolic-Machine-Code-Synthesis.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Edwards-2026-Neuro-Symbolic-Machine-Code-Synthesis-Supplement.pdf",
+        "url": "https://zenodo.org/api/records/23878799/files/Edwards-2026-Neuro-Symbolic-Machine-Code-Synthesis-Supplement.pdf/content"
+      }
+    ]
+  },
+  {
+    "id": "23567205",
+    "title": "A Neuro-Symbolic Software Factory with Human Oversight",
+    "doi": "10.5281/zenodo.23567205",
+    "date": "2026-10-22",
+    "version": null,
+    "type": "Text",
+    "category": "Formal methods & software assurance",
+    "path": "research/a-neuro-symbolic-software-factory-with-human-oversight.html",
+    "pdf": {
+      "name": "ZenoFCIS-paper-20261022.pdf",
+      "url": "https://zenodo.org/api/records/23567205/files/ZenoFCIS-paper-20261022.pdf/content"
+    },
+    "files": []
+  },
+  {
+    "id": "21911131",
+    "title": "Length Authority and Representation Canonicality at an SQIsign Verification Boundary",
+    "doi": "10.5281/zenodo.21911131",
+    "date": "2026-08-12",
+    "version": "v0.1.0",
+    "type": "Preprint",
+    "category": "Formal methods & software assurance",
+    "path": "research/length-authority-and-representation-canonicality-at-an-sqisign-verification-boundary.html",
+    "pdf": {
+      "name": "sqisign-verification-boundary-preprint-v0.1.0.pdf",
+      "url": "https://zenodo.org/api/records/21911131/files/sqisign-verification-boundary-preprint-v0.1.0.pdf/content"
+    },
+    "files": []
+  }
+]

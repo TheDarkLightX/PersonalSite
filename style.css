@@ -144,7 +144,7 @@ a:focus-visible, button:focus-visible {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1rem;
   color: var(--muted);
   font-size: .85rem;
 }

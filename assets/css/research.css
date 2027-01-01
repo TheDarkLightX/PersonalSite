@@ -1,0 +1,25 @@
+/* Research archive: match the portfolio's typographic design system. */
+.research-index .page-hero h1,.research-page .page-hero h1{max-width:24ch;font-size:clamp(2rem,5.5vw,3.5rem);line-height:1.13;overflow-wrap:anywhere}
+.research-index .section,.research-page .section{padding:3.5rem 0}
+.paper-byline,.paper-doi,.paper-meta{color:var(--muted);font-size:.86rem}
+.paper-byline{margin:1rem 0}
+.paper-doi{overflow-wrap:anywhere;margin:1rem 0 0}
+.research-filter{margin:1.5rem 0 2.5rem}
+.research-filter label{display:block;font-weight:600;margin-bottom:.4rem}
+.research-filter input{max-width:100%;width:100%;padding:.8rem;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);font:inherit}
+.research-filter input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.research-filter p{color:var(--muted);font-size:.85rem;margin:.5rem 0}
+.research-group{margin:0 0 3rem}
+.research-group>h3{font-weight:600;font-size:1.2rem;margin-bottom:1rem}
+.research-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.publication-card{min-width:0;padding:1.25rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.publication-card h4{font-size:1.05rem;line-height:1.4;margin:.5rem 0;font-weight:600}
+.publication-card h4 a{text-decoration:none}
+.publication-card p{font-size:.91rem;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+.paper-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.8rem;overflow-wrap:anywhere}
+.paper-content .prose{max-width:720px;margin:auto}
+.paper-content h2:first-child{margin-top:0}
+.paper-citation{padding:1rem;border-left:2px solid var(--text);background:var(--bg-soft)}
+.paper-files{padding-left:1.25rem;overflow-wrap:anywhere}
+.research-index [hidden]{display:none!important}
+@media(max-width:680px){.research-list{grid-template-columns:1fr}.publication-card{padding:1rem}.research-index .section,.research-page .section{padding:2.5rem 0}.research-index .page-hero,.research-page .page-hero{padding:4rem 0 2rem}}

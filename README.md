@@ -97,3 +97,9 @@ www.danaedwards.info
 - Every ambitious claim should have scope, evidence, assumptions, and limitations.
 - Keep unpublished tools out of the public portfolio unless a reviewer-safe public extract exists.
 - AI usage should be framed as untrusted proposer, verified outputs only.
+
+## Research archive
+
+`research.html` lists public research records; each `research/*.html` page has the corresponding DOI, version, direct Zenodo PDF, available supplements, and citation metadata. `data/publications.json` is the public bibliography used to inventory the pages.
+
+When adding a paper, confirm the version-specific DOI and open files against Zenodo's public record and DataCite metadata. Link the exact PDF and supplements; avoid putting private drafts, search logs, or internal research machinery here. Add a static HTML entry to the index and canonical URL to `sitemap.xml`. Keep article status accurate: a Zenodo preprint is not a peer-reviewed publication.
