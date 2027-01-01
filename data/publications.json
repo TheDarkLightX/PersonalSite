@@ -1,21 +1,21 @@
 [
   {
-    "id": "25860219",
+    "id": "25861395",
     "title": "Exact Precision Width Spectra for ReLU Interpolation: A Sharp Area Law and Constructive Width Guarantees.",
-    "doi": "10.5281/zenodo.25860219",
+    "doi": "10.5281/zenodo.25861395",
     "date": "2027-01-01",
-    "version": "1",
+    "version": "1.1",
     "type": "Preprint",
     "category": "Neural computation & exact arithmetic",
     "path": "research/exact-precision-width-spectra-for-relu-interpolation-a-sharp-area-law-and-constructive-width-guarantees.html",
     "pdf": {
-      "name": "Exact-Precision-Width-Spectra-v1.0.pdf",
-      "url": "https://zenodo.org/api/records/25860219/files/Exact-Precision-Width-Spectra-v1.0.pdf/content"
+      "name": "Exact-Precision-Width-Spectra-v1.1-Final.pdf",
+      "url": "https://zenodo.org/api/records/25861395/files/Exact-Precision-Width-Spectra-v1.1-Final.pdf/content"
     },
     "files": [
       {
-        "name": "Exact-Precision-Width-Spectra-v1.0-source.zip",
-        "url": "https://zenodo.org/api/records/25860219/files/Exact-Precision-Width-Spectra-v1.0-source.zip/content"
+        "name": "Exact-Precision-Width-Spectra-v1.1-Final-source.zip",
+        "url": "https://zenodo.org/api/records/25861395/files/Exact-Precision-Width-Spectra-v1.1-Final-source.zip/content"
       }
     ]
   },
