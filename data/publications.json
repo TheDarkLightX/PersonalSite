@@ -1,5 +1,29 @@
 [
   {
+    "id": "25866407",
+    "title": "Certified Neural Compilation of Periodic Arithmetic: Sharp Interval Contraction and Exact Compositional Readouts",
+    "doi": "10.5281/zenodo.25866407",
+    "date": "2027-01-01",
+    "version": "1.0",
+    "type": "Preprint",
+    "category": "Neural computation & exact arithmetic",
+    "path": "research/certified-neural-compilation-of-periodic-arithmetic.html",
+    "pdf": {
+      "name": "Certified-Neural-Compilation-of-Periodic-Arithmetic-v1.0.pdf",
+      "url": "https://zenodo.org/api/records/25866407/files/Certified-Neural-Compilation-of-Periodic-Arithmetic-v1.0.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Certified-Neural-Compilation-of-Periodic-Arithmetic-v1.0--source.zip",
+        "url": "https://zenodo.org/api/records/25866407/files/Certified-Neural-Compilation-of-Periodic-Arithmetic-v1.0--source.zip/content"
+      }
+    ],
+    "journalSubmission": {
+      "journal": "Science of Computer Programming",
+      "status": "Submitted; not peer reviewed or accepted"
+    }
+  },
+  {
     "id": "25861723",
     "title": "From Finite Behavioral Contracts to Compact Neural Programs: Exact One-Hinge Recovery and Certified Width Guarantees",
     "doi": "10.5281/zenodo.25861723",

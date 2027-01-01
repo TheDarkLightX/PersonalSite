@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Programming neural networks with mathematical guarantees | Dana Edwards</title>
+  <meta name="description" content="What it means to specify, implement and verify pure numerical functions in neural weights. Illustrated examples, exact arithmetic, practical benchmarks and a live browser lab." />
+  <meta name="author" content="Dana Edwards" />
+  <link rel="canonical" href="https://www.danaedwards.info/essays/programming-neural-networks-with-mathematical-guarantees.html" />
+  <meta property="og:title" content="Programming neural networks with mathematical guarantees | Dana Edwards" />
+  <meta property="og:description" content="What it means to specify, implement and verify pure numerical functions in neural weights. Illustrated examples, exact arithmetic, practical benchmarks and a live browser lab." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.danaedwards.info/essays/programming-neural-networks-with-mathematical-guarantees.html" />
+  <meta property="article:published_time" content="2027-01-01" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#fafafa" id="meta-theme-color" />
+  <script>
+    (function(){try{var s=localStorage.getItem("site-theme");var d=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.setAttribute("data-theme","dark");var m=document.getElementById("meta-theme-color");if(m)m.setAttribute("content",d?"#0a0a0a":"#fafafa");}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../assets/css/neural-arithmetic-essay.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Programming neural networks with mathematical guarantees", "description": "What it means to specify, implement and verify pure numerical functions in neural weights. Illustrated examples, exact arithmetic, practical benchmarks and a live browser lab.", "author": {"@type": "Person", "name": "Dana Edwards", "url": "https://orcid.org/0009-0001-1177-4752"}, "datePublished": "2027-01-01", "mainEntityOfPage": "https://www.danaedwards.info/essays/programming-neural-networks-with-mathematical-guarantees.html", "citation": "https://doi.org/10.5281/zenodo.25866407"}</script>
+</head>
+<body class="neural-arithmetic-essay">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-sticky>
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="Dana Edwards home">
+        <img src="../assets/mark.svg" alt="" width="34" height="34" />
+        <span>Dana Edwards</span>
+      </a>
+      <nav class="main-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="../index.html#arc">Arc</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../writing.html" aria-current="page">Writing</a>
+        <a href="../value.html">Value</a>
+        <a href="../network.html">Network</a>
+        <a href="../ideas.html">Ideas</a>
+      </nav>
+      <div class="nav-right">
+        <button class="nav-toggle" type="button" data-nav-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero"><div class="container">
+      <a class="breadcrumb" href="../writing.html#essays">Back to Writing</a>
+      <p class="eyebrow">Essay 18 · Computation and formal methods</p>
+      <h1>Programming neural networks with mathematical guarantees</h1>
+      <p class="lede">What would it mean to specify a neural component the way we specify a conventional program, and prove that its weights implement that specification?</p>
+      <p class="search-meta">Dana Edwards · <time datetime="2027-01-01">January 1, 2027</time></p>
+      <div class="hero-actions"><a class="button primary" href="https://thedarklightx.github.io/Certified-Neural-Arithmetic/">Try the live lab</a><a class="button secondary" href="../research/certified-neural-compilation-of-periodic-arithmetic.html">Read the research</a></div>
+    </div></section>
+    <section class="section"><div class="container">
+      <article class="essay-prose" aria-label="Programming neural networks with mathematical guarantees">
+<p class="lead">A neural network can be excellent at recognizing a defect in a
+photograph and still be a poor way to implement an ordinary arithmetic
+rule. If the rule is known, I would rather write it down exactly than
+train a model to approximate it.</p>
+<p>This is part of the motivation behind my research on weight-space
+synthesis. I want the ability to specify a function and obtain a neural
+implementation whose behavior is known in advance. In conventional
+programming, we take this for granted. We expect a correctly implemented
+integer addition to work for every input within its numerical limits.
+Why shouldn’t we be able to demand that kind of guarantee from certain
+parts of a neural network?</p>
+<p>The answer depends on what the neural component is intended to do,
+the architecture, and the arithmetic it uses. My research focuses on
+precisely defined numerical programs. It is possible to reason about
+such programs without making a claim about every behavior of a learned
+model.</p>
+<h2 id="a-practical-example-the-inspection-camera">A practical example:
+the inspection camera</h2>
+<p>Consider a machine-vision system that helps detect manufacturing
+defects. Its camera produces quantized measurements. Before passing
+those measurements to a learned inspection model, an engineer may want
+to calibrate them, constrain their numerical range, and flag unexpected
+readings.</p>
+<p>For illustration, suppose one sensor reports an integer between 0 and
+4095. The engineer has independently established that readings from 400
+to 3600 are within the operating range. A simple preprocessing contract
+is</p>
+<p><span class="arithmetic-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>4095</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+D=\{0,1,\ldots,4095\},
+</annotation></semantics></math></span></p>
+<p><span class="arithmetic-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3200</mn><mo>,</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>−</mo><mn>400</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+c(x)=\min(3200,\max(0,x-400)),
+</annotation></semantics></math></span></p>
+<p><span class="arithmetic-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>400</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>3600</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+v(x)=
+\begin{cases}
+1,&amp;400\leq x\leq3600,\\
+0,&amp;\text{otherwise}.
+\end{cases}
+</annotation></semantics></math></span></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+is the set of possible digital readings,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+is the calibrated value and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+is a validity flag. The number 1 means the reading lies within the
+declared interval; 0 means it does not.</p>
+<p>Read the first formula for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+from the inside out. Subtract 400 from the reading. The maximum with
+zero prevents a negative result. The minimum with 3200 prevents a result
+above 3200. Think of a ruler with two physical stops: no matter how far
+you move the slider, the reported position cannot escape those
+stops.</p>
+<div class="arithmetic-table" role="region" aria-label="Mathematical comparison table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Raw input</th>
+<th style="text-align: right;">Calibrated value</th>
+<th style="text-align: right;">Range-valid flag</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">399</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">401</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">1600</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3600</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3601</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The boundary examples matter. A reading of 3601 produces the same
+clipped value as 3600, but the validity flag distinguishes them. Without
+the flag, a downstream system could mistake a clipped out-of-range
+measurement for a valid one.</p>
+<p>This is a deliberately small example. The point is that the intended
+behavior is entirely specified, including the awkward cases at the
+boundaries. The thresholds are illustrative; in a real installation, the
+engineer must justify them using the sensor and application
+requirements.</p>
+<figure class="arithmetic-figure">
+<img src="../assets/essays/neural-arithmetic/sensor-contract.svg" alt="Clipped numerical calibration and binary validity flag on the declared 12-bit digital input domain." loading="lazy">
+<figcaption>
+Two outputs, one contract. The value at the upper stop is identical for
+3600 and 3601, while the separate validity flag changes. Try this exact
+example in the
+<a href="https://thedarklightx.github.io/Certified-Neural-Arithmetic/#lab">live
+lab</a>.
+</figcaption>
+</figure>
+<h2 id="what-it-means-to-compile-a-contract-into-weights">What it means
+to compile a contract into weights</h2>
+<p>A conventional compiler takes source code and generates instructions
+for a machine. A contract-to-weights compiler takes a mathematical
+specification for a supported numerical function and generates the
+weights and biases of a neural component.</p>
+<p>Let the entire example contract be written as</p>
+<p><span class="arithmetic-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S(x)=(c(x),v(x)).
+</annotation></semantics></math></span></p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">N_\theta</annotation></semantics></math>
+be the neural network with parameter set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>.
+The correctness claim is</p>
+<p><span class="arithmetic-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mo>∈</mo><mi>D</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>N</mi><mi>θ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\forall x\in D,\qquad N_\theta(x)=S(x).
+</annotation></semantics></math></span></p>
+<p>The upside-down A means “for every.” The equation says that every
+digital reading in the declared domain produces exactly the contracted
+output. This includes both outputs, not just the calibration.</p>
+<p>There is a major difference between this assertion and a claim of
+100% accuracy on a test dataset. The latter describes the inputs tested.
+The former makes a statement about the entire specified domain. A proof
+must justify that statement, under explicit assumptions about the
+implemented network and its numerical semantics.</p>
+<p>A useful deliverable would have four parts: the original readable
+specification, the executable neural weights, a certificate connecting
+those weights to that specification, and an independent way to check the
+certificate. If a request is unsupported, the compiler should say so
+rather than silently approximate it.</p>
+<h2
+id="the-functional-point-of-view-a-pure-function-implemented-in-weights">The
+functional point of view: a pure function implemented in weights</h2>
+<p>I tend to think about software in terms of pure functions and their
+contracts. A pure function returns the same result whenever it receives
+the same input. It does not change a database, send a message, read an
+external clock or alter hidden state. The function can be understood in
+isolation.</p>
+<p>A fixed neural network with deterministic execution can be viewed the
+same way. In the camera example, the function takes a digital reading
+and returns a pair:</p>
+<p><span class="arithmetic-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>:</mo><mi>D</mi><mo>→</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>3200</mn><mo stretchy="false" form="postfix">}</mo><mo>×</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S:D\longrightarrow\{0,\ldots,3200\}\times\{0,1\}.
+</annotation></semantics></math></span></p>
+<p>The arrow means “maps an input from the set on the left to an output
+in the set on the right.” The multiplication sign between the output
+sets describes a pair of values, rather than multiplication of
+numbers.</p>
+<p>Once equivalence to the specification has been proved, the network is
+another implementation of that pure function. Its internal coefficients
+become an implementation detail. A developer can reason about the
+contract, replace the implementation with another certified one and
+reuse that reasoning, provided the new implementation satisfies the same
+numerical and interface assumptions.</p>
+<p>This fits the functional core, imperative shell approach to software
+architecture. The core contains mathematical transformations; the shell
+deals with effects such as reading a sensor, logging a result or
+notifying an operator. A verified neural function can live inside the
+core. Learned functions can also occupy the core if they execute purely,
+though purity alone says nothing about whether their outputs meet a
+desired specification.</p>
+<div class="arithmetic-table" role="region" aria-label="Mathematical comparison table" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Functional concept</th>
+<th>Neural implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Function signature</td>
+<td>Declared numerical input and output domains</td>
+</tr>
+<tr class="even">
+<td>Pure evaluation</td>
+<td>Fixed weights and deterministic inference</td>
+</tr>
+<tr class="odd">
+<td>Contract</td>
+<td>Required mathematical input-output behavior</td>
+</tr>
+<tr class="even">
+<td>Composition</td>
+<td>Connecting compatible neural interfaces</td>
+</tr>
+<tr class="odd">
+<td>Correctness proof</td>
+<td>Certificate establishing equivalence under stated assumptions</td>
+</tr>
+</tbody>
+</table></div>
+<p>The practical consequence is a library of verified neural functions.
+Imagine building a numerical pipeline from a few independently checked
+modules, just as a functional programmer composes ordinary functions.
+Instead of retraining the whole pipeline to make one small rule change,
+the engineer can revise the affected contract and check the replacement
+and its interfaces.</p>
+<p>A pure function cannot control physical equipment merely by returning
+a number. An independently designed shell decides how to act on the
+result. This distinction keeps behavioral guarantees about numerical
+computation separate from claims about the safety of the overall
+system.</p>
+<figure class="arithmetic-figure">
+<img src="../assets/essays/neural-arithmetic/functional-composition.svg" alt="Diagram of deterministic module A and B composed within a functional core with an interface proof." loading="lazy">
+<figcaption>
+Two pure functions compose through a checked interface. External effects
+remain the responsibility of the surrounding shell.
+</figcaption>
+</figure>
+<h2 id="why-the-proof-is-the-harder-part">Why the proof is the harder
+part</h2>
+<p>For a single twelve-bit sensor, there are 4,096 possible digital
+readings. Exhaustive testing is conceivable. With eight independently
+varying twelve-bit readings, there are already</p>
+<p><span class="arithmetic-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4096</mn><mn>8</mn></msup><mo>=</mo><msup><mn>2</mn><mn>96</mn></msup></mrow><annotation encoding="application/x-tex">
+4096^8=2^{96}
+</annotation></semantics></math></span></p>
+<p>input combinations. That is roughly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.9</mn><mo>×</mo><msup><mn>10</mn><mn>28</mn></msup></mrow><annotation encoding="application/x-tex">7.9\times10^{28}</annotation></semantics></math>
+distinct tuples. Testing every tuple is no longer a plausible approach
+to practical engineering.</p>
+<figure class="arithmetic-figure">
+<img src="../assets/essays/neural-arithmetic/input-explosion.svg" alt="Logarithmic bar chart showing 2^12, 2^24, 2^48, and 2^96 input combinations." loading="lazy">
+<figcaption>
+Each additional twelve-bit sensor adds twelve bits to the input count
+exponent. This is the complexity cliff that makes exhaustive tabulation
+impractical.
+</figcaption>
+</figure>
+<p>This is why I search for underlying mathematical structure. If a
+function has a property that allows a smaller exact description of its
+behavior, verification can use that description instead of enumerating
+its input domain. The important distinction is whether the reduced
+evidence mathematically implies the full claim.</p>
+<p>The same issue appears when numerical components are connected.
+Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+transforms the input and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+processes its result. If the first component implements
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+exactly, the second implements
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+exactly on every reachable output of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+and their interface satisfies the stated assumptions, then their
+composition implements
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>∘</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">B\circ A</annotation></semantics></math>.
+We can state this in ordinary mathematical notation:</p>
+<p><span class="arithmetic-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>N</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">for every </mtext><mspace width="0.333em"></mspace></mrow><mi>x</mi><mo>∈</mo><mi>D</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>N</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">for every </mtext><mspace width="0.333em"></mspace></mrow><mi>y</mi><mo>∈</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>N</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">for every </mtext><mspace width="0.333em"></mspace></mrow><mi>x</mi><mo>∈</mo><mi>D</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+N_A(x)&amp;=A(x) &amp;&amp; \text{for every }x\in D,\\
+N_B(y)&amp;=B(y) &amp;&amp; \text{for every }y\in A(D),\\
+N_B(N_A(x))&amp;=B(A(x)) &amp;&amp; \text{for every }x\in D.
+\end{aligned}
+</annotation></semantics></math></span></p>
+<p>The notation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A(D)</annotation></semantics></math>
+means the set of values the first component can actually produce. It can
+be much smaller or more structured than the set of all values allowed by
+its individual output ranges. A certificate must account for that
+distinction. This elementary composition argument explains the goal of
+my ongoing research: make large certified numerical programs feasible
+without checking a gigantic table or replaying every internal
+operation.</p>
+<figure class="arithmetic-figure">
+<img src="../assets/essays/neural-arithmetic/reachable-image.svg" alt="Twenty-five points in a two-dimensional range box, only five diagonal points reachable by x mapped to (x,x)." loading="lazy">
+<figcaption>
+A simple illustrative image: both output ranges are [0,4], but the
+actual reachable set is the five diagonal pairs. Independent range
+checking misses this dependency.
+</figcaption>
+</figure>
+<h2 id="what-this-could-contribute-to-ai-safety">What this could
+contribute to AI safety</h2>
+<p>AI safety is a broad problem. The behavior of a large learned model
+depends on its training, environment, inputs and integration with other
+systems. A proof about one arithmetic component does not settle those
+questions.</p>
+<p>There is a more concrete engineering problem we can solve piece by
+piece. We can reduce the number of things a system designer has to
+accept on trust.</p>
+<p>Consider the camera example. A range check should not be a
+probabilistic guess. A component that implements the declared rule with
+exact arithmetic can have a formal guarantee across every legal digital
+input. A separate verified interface can prevent an invalid reading from
+authorizing a downstream action. Merely emitting a flag is insufficient;
+the surrounding system must actually use it correctly.</p>
+<p>The learned inspector remains a learned inspector. It can still
+misclassify a valid photograph. An in-range reading can still be
+physically inaccurate. A specification can itself be wrong. Formal
+verification exposes the exact assumptions we are making, which is
+particularly valuable when those assumptions are later reviewed or
+changed.</p>
+<p>The safety claim is local, precise and useful:</p>
+<blockquote>
+<p>Within its declared numerical domain and execution semantics, this
+neural component satisfies its contract for every input.</p>
+</blockquote>
+<p>That is one piece of a larger approach to AI engineering. I would
+like to be able to reason about the verified parts of a system
+independently of the learned parts.</p>
+<h3 id="a-familiar-logical-constraint">A familiar logical
+constraint</h3>
+<p>A simple example separates checking a solution from finding one. In a
+4×4 Sudoku, the input is a completed board of sixteen integer digits
+from 1 to 4. Every pair of cells in the same row, column or 2×2 box must
+differ. A small exact neural graph can perform those checks. In the <a
+href="https://thedarklightx.github.io/Certified-Neural-Arithmetic/#sudoku-demo">companion
+lab</a>, changing a single digit exposes the conflicts directly from the
+fixed weights. This is an illustrative, separately constructed checker,
+not a general Sudoku solver and not a claim that the current arithmetic
+compiler handles arbitrary logic.</p>
+<h2 id="why-use-neural-weights-instead-of-ordinary-code">Why use neural
+weights instead of ordinary code?</h2>
+<p>In many applications, an ordinary function in Rust or C is the
+sensible choice. There is no inherent advantage to expressing a clip
+function as a neural network. If a conventional implementation is
+cheaper to run and verify, use it.</p>
+<p>The opportunity is in applications that already deploy neural
+computation. A company may have a model running in an inference graph or
+on a device that is organized around tensor operations. A certified
+neural component could let it execute a deterministic numerical function
+in that same graph, provided the target runtime supports the required
+operators and precision. It may avoid a separate data transfer or
+processing stage, or simplify the integration of numerical rules with
+learned inference. Those are benefits to measure rather than assume.</p>
+<p>Other candidates include sensor normalization, bounded numerical
+filters, and exact mathematical transformations within learned numerical
+pipelines. I would start with these small, well-defined functions before
+trying to solve much larger problems.</p>
+<p>A proof-carrying neural module kit would also make it possible for an
+engineer to review the intended behavior separately from the
+implementation. If the permitted range changes, for example, the
+original contract changes, the weights are regenerated, and a new
+certificate is checked. There is no need to train the numerical rule
+again.</p>
+<h2 id="from-research-to-an-engineering-tool">From research to an
+engineering tool</h2>
+<p>My goal is a compiler for a useful class of numerical specifications
+whose output is executable, compact and independently checkable. To
+establish that it is practical, the comparisons must account for the
+actual cost of the compiler and the verifier, the size of the weight
+artifact, and its behavior in the intended runtime. Comparisons with
+existing software matter along with comparisons against other neural
+constructions.</p>
+<h3 id="a-milestone-in-the-compiler">A milestone in the compiler</h3>
+<p>The latest experiment tests a restricted but useful family of bounded
+integer arithmetic programs. The inputs specify two numerical sequences
+with capped updates and an output rule. The compiler produces an exact
+neural implementation of the final result, using a compact description
+of repeated arithmetic instead of unrolling the sequence.</p>
+<p>On 36 fresh specifications drawn from twelve previously defined
+families, the latest experiment met the registered time and size targets
+in all twelve families in two separate timing processes. Compared with
+the binary compiler, the first-run median paired CPU cost fell by 35.7
+percent and the serialized weight-file size by 15.1 percent. Against the
+stronger comparison, choosing the fastest of binary and the previous
+stride compiler separately for each specification, eleven of twelve
+families met both targets in both processes.</p>
+<p>The first-run median paired CPU and weight-byte ratios against that
+stronger control were 0.7882 and 0.9300. CPU cost included compilation,
+certificate production and checking, loading, and 256 checked
+evaluations. These are reductions in the cost of producing and using a
+certified neural artifact, not claims about general-purpose neural
+inference. The two runs reuse the same withheld specifications; the
+generator families were already known.</p>
+<figure class="arithmetic-figure">
+<img src="../assets/essays/neural-arithmetic/benchmark-comparison.svg" alt="Fresh first-run paired medians: CPU 0.6433 and weight bytes 0.8489 versus binary; CPU 0.7882 and weight bytes 0.9300 versus the faster of binary and stride." loading="lazy">
+<figcaption>
+Fresh first-run medians. The registered binary comparison passed 12 of
+12 families; the stronger per-specification comparison passed 11 of 12
+families in both processes. The dashed line is parity with the
+comparator.
+</figcaption>
+</figure>
+<p>The <a
+href="https://thedarklightx.github.io/Certified-Neural-Arithmetic/#ring-demo">score-sharing
+ring demonstration</a> provides a different kind of evidence. Eight
+fixed neural rectifiers compute the exact final state of a restricted
+capped arithmetic recurrence after 1,000,000,000,003 rounds. It works
+because of an exact synchronization invariant, so neither the neural
+graph nor its reference formula needs to replay every round. This is
+computational compression of a specified function, not a speed claim
+against conventional software.</p>
+<p>Conventional direct arithmetic remained faster in most cases. If all
+you need is a numerical answer, it is generally the better choice on
+this workload. The motivation for the neural construction is to obtain a
+standalone neural artifact with a declared contract and independent
+admission evidence.</p>
+<p>A separate decoder checked the emitted matrices in exact integer
+arithmetic. The underlying mathematical proof components have also been
+replayed in Lean. That does not mean the entire implementation is
+formally verified. The full guarantee depends on the stated contract,
+checked representation, and numerical semantics.</p>
+<p><strong>Research paper:</strong> <a
+href="https://doi.org/10.5281/zenodo.25866407">Read the published
+preprint on Zenodo</a>. The manuscript has been submitted to <em>Science
+of Computer Programming</em>; it has not been peer reviewed or
+accepted.</p>
+<p>The <a
+href="https://thedarklightx.github.io/Certified-Neural-Arithmetic/#lab">live
+browser demonstration</a> lets readers enter their own legal inputs, run
+four fixed neural artifacts using exact integer evaluation, and inspect
+the corresponding mathematical contracts or weights. The sensor and
+completed-board Sudoku checker are separately constructed examples; the
+arithmetic and score-sharing ring use fixed research artifacts. This is
+live evaluation, not a recording or a live compiler. The demonstration
+states what was checked, which arithmetic was used, and what falls
+outside the guarantee.</p>
+<p>My earlier work on <a
+href="https://doi.org/10.5281/zenodo.25768475">certified weight-space
+synthesis</a> and <a
+href="https://doi.org/10.5281/zenodo.25861723">compact neural
+programs</a> investigates this direction. There is a distinction between
+a numerical neural program and an arbitrary trained language model. I
+want to make the former a reliable engineering tool and study exactly
+which guarantees survive when it is used as part of a larger system.</p>
+<p>The long-term goal is to treat mathematically specified neural
+components as programs: describe their behavior, compile them, and prove
+the behavior before relying on them.</p>
+<hr />
+<h2 id="mental-toolkit">Mental toolkit</h2>
+<div class="arithmetic-table" role="region" aria-label="Mathematical comparison table" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Mental shortcut</th>
+<th>Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pure function</td>
+<td>Same input, same output</td>
+<td>Fixed weights and deterministic, specified arithmetic. Purity is not
+correctness.</td>
+</tr>
+<tr class="even">
+<td>Contract equivalence</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>θ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N_\theta(x)=S(x)</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">x\in D</annotation></semantics></math></td>
+<td>Only the declared domain and numerical semantics.</td>
+</tr>
+<tr class="odd">
+<td>Reachable image</td>
+<td>Verify the states that can actually arrive</td>
+<td>The upstream image must be established; marginal ranges alone can be
+misleading.</td>
+</tr>
+<tr class="even">
+<td>Composition</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B(A(x))</annotation></semantics></math></td>
+<td>The downstream assumptions must hold on the upstream output;
+integration matters.</td>
+</tr>
+</tbody>
+</table></div>
+      </article>
+      <div class="essay-nav"><a href="../research/certified-neural-compilation-of-periodic-arithmetic.html">Research paper and citation</a><a href="../writing.html#essays">All essays →</a></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-grid"><p>&copy; <span data-year></span> Dana Edwards.</p><p>Engineer, philosopher, futurist.</p></div></footer>
+  <script src="../script.js"></script>
+</body>
+</html>

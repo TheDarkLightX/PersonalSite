@@ -1,0 +1,14 @@
+/* Exact arithmetic essay: keep existing portfolio typography and navigation. */
+.neural-arithmetic-essay .page-hero h1 { max-width: 23ch; }
+.neural-arithmetic-essay .page-hero .search-meta { color: var(--muted); font-size: .85rem; }
+.neural-arithmetic-essay .page-hero + .section { padding-top: 2.5rem; }
+.neural-arithmetic-essay .essay-prose { max-width: 780px; }
+.neural-arithmetic-essay .essay-prose .arithmetic-figure { margin: 2rem 0 2.5rem; }
+.neural-arithmetic-essay .arithmetic-figure img { width: 100%; max-width: 100%; height: auto; background: #fbfaf6; border: 1px solid var(--line); border-radius: 4px; }
+.neural-arithmetic-essay .arithmetic-figure figcaption { text-align: left; }
+.neural-arithmetic-essay .arithmetic-table, .neural-arithmetic-essay .arithmetic-math { display: block; max-width: 100%; overflow-x: auto; }
+.neural-arithmetic-essay .arithmetic-table:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+.neural-arithmetic-essay .arithmetic-table table { min-width: 420px; }
+.neural-arithmetic-essay .arithmetic-math { margin: 1rem 0; text-align: center; color: var(--text); }
+.neural-arithmetic-essay math { font-size: 1.05em; }
+.neural-arithmetic-essay [id] { scroll-margin-top: 90px; }

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="622.8pt" height="337.536pt" viewBox="0 0 622.8 337.536" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2027-01-01T07:41:28.464407</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 337.536 
+L 622.8 337.536 
+L 622.8 0 
+L 0 0 
+z
+" style="fill: #fbfaf6"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 27.41364 137.632896 
+L 139.56876 137.632896 
+Q 144.9666 137.632896 144.9666 131.971968 
+L 144.9666 63.41184 
+Q 144.9666 57.750912 139.56876 57.750912 
+L 27.41364 57.750912 
+Q 22.0158 57.750912 22.0158 63.41184 
+L 22.0158 131.971968 
+Q 22.0158 137.632896 27.41364 137.632896 
+z
+" clip-path="url(#pbd39444ff1)" style="fill: #eaf0f5; stroke: #356d9c; stroke-width: 1.35; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 186.35004 137.632896 
+L 304.50276 137.632896 
+Q 309.9006 137.632896 309.9006 131.971968 
+L 309.9006 63.41184 
+Q 309.9006 57.750912 304.50276 57.750912 
+L 186.35004 57.750912 
+Q 180.9522 57.750912 180.9522 63.41184 
+L 180.9522 131.971968 
+Q 180.9522 137.632896 186.35004 137.632896 
+z
+" clip-path="url(#pbd39444ff1)" style="fill: #eaf0f5; stroke: #356d9c; stroke-width: 1.35; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 348.28524 137.632896 
+L 466.43796 137.632896 
+Q 471.8358 137.632896 471.8358 131.971968 
+L 471.8358 63.41184 
+Q 471.8358 57.750912 466.43796 57.750912 
+L 348.28524 57.750912 
+Q 342.8874 57.750912 342.8874 63.41184 
+L 342.8874 131.971968 
+Q 342.8874 137.632896 348.28524 137.632896 
+z
+" clip-path="url(#pbd39444ff1)" style="fill: #eaf0f5; stroke: #356d9c; stroke-width: 1.35; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 510.22044 137.632896 
+L 593.58708 137.632896 
+Q 598.98492 137.632896 598.98492 131.971968 
+L 598.98492 63.41184 
+Q 598.98492 57.750912 593.58708 57.750912 
+L 510.22044 57.750912 
+Q 504.8226 57.750912 504.8226 63.41184 
+L 504.8226 131.971968 
+Q 504.8226 137.632896 510.22044 137.632896 
+z
+" clip-path="url(#pbd39444ff1)" style="fill: #eaf0f5; stroke: #356d9c; stroke-width: 1.35; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 145.470671 97.691904 
+Q 162.961224 97.691904 178.662922 97.691904 
+" clip-path="url(#pbd39444ff1)" style="fill: none; stroke: #20364a; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 173.862922 95.291904 
+L 178.662922 97.691904 
+L 173.862922 100.091904 
+z
+" clip-path="url(#pbd39444ff1)" style="fill: #20364a; stroke: #20364a; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 310.399912 97.691904 
+Q 326.391423 97.691904 340.59408 97.691904 
+" clip-path="url(#pbd39444ff1)" style="fill: none; stroke: #20364a; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 335.79408 95.291904 
+L 340.59408 97.691904 
+L 335.79408 100.091904 
+z
+" clip-path="url(#pbd39444ff1)" style="fill: #20364a; stroke: #20364a; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 472.335112 97.691904 
+Q 488.326623 97.691904 502.52928 97.691904 
+" clip-path="url(#pbd39444ff1)" style="fill: none; stroke: #20364a; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 497.72928 95.291904 
+L 502.52928 97.691904 
+L 497.72928 100.091904 
+z
+" clip-path="url(#pbd39444ff1)" style="fill: #20364a; stroke: #20364a; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 178.85304 158.704128 
+L 472.73544 158.704128 
+Q 481.13208 158.704128 481.13208 149.89824 
+L 481.13208 50.517504 
+Q 481.13208 41.711616 472.73544 41.711616 
+L 178.85304 41.711616 
+Q 170.4564 41.711616 170.4564 50.517504 
+L 170.4564 149.89824 
+Q 170.4564 158.704128 178.85304 158.704128 
+L 178.85304 158.704128 
+z
+" clip-path="url(#pbd39444ff1)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #ad7b35; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 194.14692 294.251904 
+L 456.8418 294.251904 
+Q 462.23964 294.251904 462.23964 288.590976 
+L 462.23964 228.836736 
+Q 462.23964 223.175808 456.8418 223.175808 
+L 194.14692 223.175808 
+Q 188.74908 223.175808 188.74908 228.836736 
+L 188.74908 288.590976 
+Q 188.74908 294.251904 194.14692 294.251904 
+z
+" clip-path="url(#pbd39444ff1)" style="fill: #f8e8df; stroke: #b0523f; stroke-width: 1.35; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 323.3952 220.863541 
+Q 323.3952 185.750346 323.3952 152.426007 
+" clip-path="url(#pbd39444ff1)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #b0523f; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 320.9952 157.226007 
+L 323.3952 152.426007 
+L 325.7952 157.226007 
+z
+" clip-path="url(#pbd39444ff1)" style="fill: #b0523f; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #b0523f; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20364a" x="20.5164" y="24.09984" transform="rotate(-0 20.5164 24.09984)">Pure functions compose through their contracts</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #20364a" x="83.4912" y="90.751403" transform="rotate(-0 83.4912 90.751403)">Input x</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b6f7d" x="83.4912" y="120.811557" transform="rotate(-0 83.4912 120.811557)">integer domain D</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #20364a" x="245.4264" y="90.751403" transform="rotate(-0 245.4264 90.751403)">Module A</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b6f7d" x="245.4264" y="120.811557" transform="rotate(-0 245.4264 120.811557)">certified weights</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #20364a" x="407.3616" y="90.751403" transform="rotate(-0 407.3616 90.751403)">Module B</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b6f7d" x="407.3616" y="120.811557" transform="rotate(-0 407.3616 120.811557)">certified weights</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #20364a" x="551.90376" y="90.751403" transform="rotate(-0 551.90376 90.751403)">Output</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b6f7d" x="551.90376" y="120.811557" transform="rotate(-0 551.90376 120.811557)">B(A(x))</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ad7b35" x="324.59472" y="170.025984" transform="rotate(-0 324.59472 170.025984)">Functional core: deterministic, no external effects</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #20364a" x="325.49436" y="252.918121" transform="rotate(-0 325.49436 252.918121)">Interface proof</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b6f7d" x="325.49436" y="279.455919" transform="rotate(-0 325.49436 279.455919)">A(D) is inside B’s required domain</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b6f7d" x="23.5152" y="316.58112" transform="rotate(-0 23.5152 316.58112)">Sensor I/O and action decisions belong to the surrounding shell, outside this proof.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pbd39444ff1">
+   <rect x="11.52" y="11.52" width="599.76" height="314.496"/>
+  </clipPath>
+ </defs>
+</svg>
