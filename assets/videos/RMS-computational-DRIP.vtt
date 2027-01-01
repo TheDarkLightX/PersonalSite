@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:22.250
+Imagine a dividend reinvestment plan, but the dividend is computational work you no longer have to do. Search for a better method. When it saves resources on actual later requests, reserve some of that saving for another search. Then repeat. Think of it as a computational DRIP. The idea does not promise a return.
+
+2
+00:00:22.250 --> 00:00:41.000
+A faster method has two costs: discovering and checking it, and serving each request. Imagine the ordinary method costs ten units per request, and a verified replacement costs seven. Finding it costs twelve units. Its dividend is three units per actual use.
+
+3
+00:00:41.000 --> 00:00:59.583
+At the first request, we recover three of the twelve units. At the second, six. At the third, nine. The fourth reaches break-even: gross saving twelve, discovery twelve, net saving zero. By the sixth request, gross saving is eighteen and net saving is six.
+
+4
+00:00:59.583 --> 00:01:21.750
+Gross cumulative saving is slack. B is the cumulative baseline cost; C is the replacement service cost; S equals B minus C. I is cumulative discovery spending, which cannot go backward. The debt allowance d is how far spending may exceed savings. Investment must stay at or below slack plus debt.
+
+5
+00:01:21.750 --> 00:01:41.917
+Suppose slack rises higher every other request, but drops to zero each time. Peaks are unbounded, yet the bank keeps emptying. If you have invested those peak savings, you cannot unspend them. At every return to zero, accumulated investment must fit inside the same finite debt allowance.
+
+6
+00:01:41.917 --> 00:02:04.083
+If cumulative slack tends to infinity and service never costs more than baseline, the paper proves that unbounded investment with bounded debt is possible. One policy releases half the slack for discovery and keeps the rest. With falling slack, the general existence proof needs foresight. This is not a prediction theorem.
+
+7
+00:02:04.083 --> 00:02:24.667
+At level one, search produces a solution that passes a fixed judge. At level two, search chooses the method that finds the solution. Level three may improve the way we choose methods. The original contract does not move. Faster discovery is useful only if the required answers remain valid.
+
+8
+00:02:24.667 --> 00:02:47.333
+Another level can eliminate discovery spending below, or select a cheaper admissible method. Imagine the lower level spent one hundred units finding a method that later saved a thousand. If it already picks the cheapest admissible method, the next level can recover at most one hundred. A search costing one hundred and fifty cannot pay.
+
+9
+00:02:47.333 --> 00:03:11.833
+A fixed vocabulary can save without limit if avoidable costs repeat. Once the incumbent chooses optimally, that spread vanishes. Growing the vocabulary can open opportunities if the machine rewards new operations. Renaming an old composition at its old cost adds no savings. An operation must change actual cost, not just notation.
+
+10
+00:03:11.833 --> 00:03:36.000
+The paper constructs parity operators in an explicit tape-machine model. At width six, the new operator costs seven units per call. Earlier operators composed together require at least nine. Binary operators alone cost fifteen. The new operation saves at least two units per use. Enough demand could fund the next operator. This is a conditional construction.
+
+11
+00:03:36.000 --> 00:03:59.583
+Level two reduced total binary gates from eleven thousand seven hundred and forty-six to nine thousand eight hundred and twenty: sixteen point four percent. Equal weighting gives eleven point four two percent. Attempts increased; reported visits exclude fitting and extracting features. Level three did not beat the earlier router on aggregate loss.
+
+12
+00:03:59.583 --> 00:04:22.382
+Choose a strong baseline, search for a better method, count actual savings, and reinvest what the ledger permits. Changing representation can reveal new methods. The theorem tells when a given savings stream can fund more search, not that the next discovery must succeed. If a method is never reused, where does its dividend come from?
