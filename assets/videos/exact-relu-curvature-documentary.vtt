@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:26.333
+How do you make a neural network do exactly what you want, using the fewest parts? Imagine a table. For each numbered input, the dots give two required outputs. The curves pass through them. Correctness means hitting every dot. Resource efficiency means using the fewest hidden units. The plotted heights are outputs, not computational complexity. Finding the smallest exact network is a search problem.
+
+00:00:26.333 --> 00:00:53.167
+A building block is called ReLU. Read the equation as the larger of zero and x minus tau. Before the knot, the output is zero. Afterwards it increases linearly. Moving tau changes where the curve bends. Multiplying by a coefficient changes steepness, not location. Gold becomes twice as steep as blue. Neither is exponential. A knot is a breakpoint, not a topological knot.
+
+00:00:53.167 --> 00:01:16.833
+Put a knot at one point four. Sample at zero, one, two, and three. The heights are zero, zero, zero point six, and one point six. The connecting lines, called secants, have slopes zero, zero point six, and one. Subtract neighboring slopes. We see changes of zero point six and zero point four. Two measured changes came from one bend.
+
+00:01:16.833 --> 00:01:41.750
+Change the representation. Work with the differences between measured slopes, not the unknown knot positions. Each hinge contributes to just two neighboring curvature rows. Lambda is the distance from the knot to the right end divided by the gap length. The left row gets lambda of the jump; the right gets one minus lambda. Both add to one. Moving the knot redistributes the jump.
+
+00:01:41.750 --> 00:02:05.000
+These fractions are shared across vector coordinates. The three rows demand one zero, one one, and zero one. Put a jump of two zero and a jump of zero two at the two midpoints. Each splits in half. The middle receives one zero plus zero one, exactly one one. Two hinges suffice; one cannot cover all three nonzero rows.
+
+00:02:05.000 --> 00:02:29.500
+Why does this generalize? Draw rows as vertices of a path. Each split is an edge. A connected block of q rows needs at least q minus one edges. One hinge per row costs q. Therefore the block saves at most one. A zero row can save one alone. Saving blocks cannot overlap. This gives a lower bound, even allowing extra knots and cancellations.
+
+00:02:29.500 --> 00:03:04.417
+For a saving block, the alternating weighted sum of its rows vanishes, with strictly positive weights. Our three vectors satisfy that with weights one. Divide the next weight by the sum of neighboring weights to get lambda. Equal weights give halves. This reconstructs hinges and gives a matching upper bound. Read W star equals n minus S: rows minus the maximum disjoint savings. Rational linear feasibility and earliest finishing interval packing construct the continuous optimum in polynomial time.
+
+00:03:04.417 --> 00:03:40.417
+But fixing a grid changes the problem. With one subdivision, count nonzero rows. With two, only midpoints are available; matching repeated signed prefix sums suffices. Every fixed subdivision count of three or more makes exact width budget decision NP complete, even for integer scalar observations and real jumps. Split choices encode subset sum. Free knots restore polynomial construction. A general polynomial algorithm for the hard grid problem would imply P equals N P.
+
+00:03:40.417 --> 00:04:08.917
+Raw coefficient precision is different from knot precision. The knot five thirds has an integer raw realization, as shown. Now consider this new triple. Its middle vector must be two thirds of A plus one third of C. Raw dyadic coefficients have denominators that are powers of two. Their individual curvature contributions at integer keys remain dyadic. One third is impossible. Real width two becomes dyadic width three.
+
+00:04:08.917 --> 00:04:47.167
+For dyadic data on consecutive integer keys with a free affine skip and no additional caps, the real width and one and a half times it bound dyadic width. Scalar outputs have no penalty. The sharp independent plane family also gives exact error one over Q squared, under the displayed conditions. Dana drew inspiration from Maryna Viazovska's sphere packing proof: matching lower and upper bounds. Remember: measure slopes, split jumps, pack savings. This is shallow scalar input interpolation, not a compiler for every network.
