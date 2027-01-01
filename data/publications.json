@@ -1,5 +1,25 @@
 [
   {
+    "id": "25861723",
+    "title": "From Finite Behavioral Contracts to Compact Neural Programs: Exact One-Hinge Recovery and Certified Width Guarantees",
+    "doi": "10.5281/zenodo.25861723",
+    "date": "2027-01-01",
+    "version": "1.0",
+    "type": "Preprint",
+    "category": "Neural computation & exact arithmetic",
+    "path": "research/from-finite-behavioral-contracts-to-compact-neural-programs.html",
+    "pdf": {
+      "name": "Finite-Behavioral-Contracts-to-Neural-Programs-v1.0.pdf",
+      "url": "https://zenodo.org/api/records/25861723/files/Finite-Behavioral-Contracts-to-Neural-Programs-v1.0.pdf/content"
+    },
+    "files": [
+      {
+        "name": "Finite-Behavioral-Contracts-to-Neural-Programs-v1.0-source.zip",
+        "url": "https://zenodo.org/api/records/25861723/files/Finite-Behavioral-Contracts-to-Neural-Programs-v1.0-source.zip/content"
+      }
+    ]
+  },
+  {
     "id": "25861395",
     "title": "Exact Precision Width Spectra for ReLU Interpolation: A Sharp Area Law and Constructive Width Guarantees.",
     "doi": "10.5281/zenodo.25861395",
