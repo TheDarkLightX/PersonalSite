@@ -1,0 +1,4 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:44.208
+Search uses resources. Suppose discovering a better method costs twelve resource units up front. The old method costs ten per request. The new method costs seven. Every time we use it, we save three. Watch the blue line rise until it meets the twelve units already spent. After four requests, the savings pay back discovery. After six, we have eighteen saved, with six left over. That cumulative difference between baseline cost and improved cost is slack. Recursive meta synthesis asks when savings from discovery can fund more discovery, while keeping cumulative debt bounded. This is an illustrative ledger, not a guarantee of future savings.
