@@ -1,18 +1,18 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.388
-Two plus three, and three plus two, both
-equal five.
+00:00:00.000 --> 00:00:03.136
+Two plus three is five. And three plus two
+is five.
 
-00:00:03.738 --> 00:00:08.239
-Their expression trees look different. But
-integer addition is commutative.
+00:00:03.486 --> 00:00:08.329
+Look at the trees. We've changed the order
+of the children. The value stays five.
 
-00:00:08.589 --> 00:00:12.237
-An e-graph can place both expressions in the
-same e-class.
+00:00:08.679 --> 00:00:13.073
+Integer addition is commutative, so we can
+group both in one e-class.
 
-00:00:12.637 --> 00:00:17.509
-Choose the cheapest representative. Here,
-both cost three nodes. It's a tie.
+00:00:13.473 --> 00:00:17.697
+Count the nodes. Both have three. We can
+choose either of these forms.
 

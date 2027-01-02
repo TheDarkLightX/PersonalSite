@@ -1,82 +1,83 @@
 WEBVTT
 
-00:00:00.240 --> 00:00:03.419
-Imagine two copper counters and three blue counters.
+00:00:00.240 --> 00:00:04.272
+Take two copper counters and three blue ones. Let's
+slide them together.
 
-00:00:03.669 --> 00:00:05.055
-Let's put them together.
+00:00:05.042 --> 00:00:06.173
+Count with me.
 
-00:00:05.745 --> 00:00:06.940
-Count them with me.
-
-00:00:07.190 --> 00:00:07.937
+00:00:06.423 --> 00:00:07.191
 One.
 
-00:00:08.097 --> 00:00:08.907
+00:00:07.351 --> 00:00:08.161
 Two.
 
-00:00:09.067 --> 00:00:09.942
+00:00:08.321 --> 00:00:09.196
 Three.
 
-00:00:10.102 --> 00:00:10.934
+00:00:09.356 --> 00:00:10.188
 Four.
 
-00:00:11.094 --> 00:00:12.011
+00:00:10.348 --> 00:00:11.265
 Five.
 
-00:00:12.171 --> 00:00:13.963
-Two plus three equals five.
+00:00:11.425 --> 00:00:13.153
+So we've got five altogether.
 
-00:00:14.653 --> 00:00:17.256
-Switch the groups: three blue, then two copper.
+00:00:13.923 --> 00:00:17.550
+I'll swap the two groups around. Now the blue ones come
+first.
 
-00:00:17.506 --> 00:00:18.551
-Count again.
+00:00:17.800 --> 00:00:19.165
+Let's count them again.
 
-00:00:18.801 --> 00:00:19.569
+00:00:19.415 --> 00:00:20.183
 One.
 
-00:00:19.729 --> 00:00:20.540
+00:00:20.343 --> 00:00:21.154
 Two.
 
-00:00:20.700 --> 00:00:21.575
+00:00:21.314 --> 00:00:22.189
 Three.
 
-00:00:21.735 --> 00:00:22.567
+00:00:22.349 --> 00:00:23.181
 Four.
 
-00:00:22.727 --> 00:00:23.644
+00:00:23.341 --> 00:00:24.258
 Five.
 
-00:00:24.244 --> 00:00:28.169
-Three plus two equals five. Different expression, same
-total.
+00:00:24.938 --> 00:00:30.821
+Still five. That's commutativity. With addition,
+changing the order leaves the answer alone.
 
-00:00:28.419 --> 00:00:30.041
-This is commutativity.
+00:00:31.591 --> 00:00:37.543
+Try doing that with subtraction. Three minus two is one.
+Flip it around and you get negative one.
 
-00:00:30.731 --> 00:00:36.286
-Subtraction is different. Three minus two is one, but
-two minus three is negative one.
-
-00:00:36.976 --> 00:00:40.987
-Now make two rows, each with three copper and four blue
+00:00:38.313 --> 00:00:42.259
+Here are two rows, each with three copper and four blue
 counters.
 
-00:00:41.237 --> 00:00:44.885
-Regroup by color: six copper plus eight blue. Fourteen.
+00:00:42.509 --> 00:00:49.244
+Move the same counters into groups by color. We've got
+six copper and eight blue, and the total is still
 
-00:00:45.135 --> 00:00:46.863
-This is distributivity.
+00:00:49.244 --> 00:00:51.316
+fourteen. That's distributivity.
 
-00:00:47.553 --> 00:00:51.265
-Addition commutes in every ring. Multiplication need
-not.
+00:00:52.086 --> 00:00:58.550
+In algebra this works in every ring: addition is
+commutative. Multiplication can depend on the order,
 
-00:00:51.515 --> 00:00:53.861
-The integers form a commutative ring.
+00:00:58.550 --> 00:01:02.198
+though. The integers are what we call a commutative
+ring.
 
-00:00:54.551 --> 00:00:59.437
-An e-graph groups equivalent expressions into one
-e-class, under these rules.
+00:01:02.968 --> 00:01:09.141
+Think about that from a programmer's point of view. An
+e-graph can put equivalent expressions into the same
+
+00:01:09.141 --> 00:01:12.141
+e-class, based on rules that preserve their meaning.
 

@@ -1,19 +1,26 @@
 WEBVTT
 
-00:00:00.320 --> 00:00:05.397
-XOR labels these four Boolean corners: zero, one, one, zero.
+00:00:00.350 --> 00:00:02.935
+Here are the four Boolean inputs.
 
-00:00:05.750 --> 00:00:10.635
-Any affine rule fitting the first three predicts two at the
-last. It should be zero.
+00:00:02.935 --> 00:00:05.363
+XOR gives zero, one, one, zero.
 
-00:00:11.000 --> 00:00:14.093
-Lift each input by adding the feature a times b.
+00:00:06.000 --> 00:00:08.276
+Make an affine rule hit the first three.
 
-00:00:14.458 --> 00:00:19.600
-Now a linear readout with weights one, one, minus two gives
-exact XOR.
+00:00:08.276 --> 00:00:11.461
+It's forced to give two at the last, where we need zero.
 
-00:00:19.958 --> 00:00:22.582
-Computing the extra feature still costs work.
+00:00:12.083 --> 00:00:15.399
+Give each input one more coordinate: a times b.
+
+00:00:16.042 --> 00:00:18.508
+Now use weights one, one, minus two.
+
+00:00:18.508 --> 00:00:20.906
+That hits all four outputs exactly.
+
+00:00:21.542 --> 00:00:24.528
+Of course, we still have to compute the extra feature.
 
