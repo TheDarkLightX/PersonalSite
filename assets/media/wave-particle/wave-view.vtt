@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:07.902
+A linear neural readout can implement exact addition, too.
+With feature activations a and b, and weights one, one, its
+
+00:00:07.902 --> 00:00:10.953
+weighted sum is a plus b under exact arithmetic.
+
+00:00:11.653 --> 00:00:19.908
+An equalizer offers another mental model. Each knob adjusts
+the amplitude of a pattern across the entire input range.
+
+00:00:20.608 --> 00:00:24.161
+A broad sine wave completes one cycle from zero to one.
+
+00:00:24.411 --> 00:00:27.905
+Turn up its amplitude, and the whole curve changes together.
+
+00:00:28.605 --> 00:00:30.614
+The second sine makes five cycles.
+
+00:00:30.864 --> 00:00:38.596
+Set broad amplitude one, ripple amplitude zero point three
+five. Their sum defines the target at every input.
+
+00:00:39.296 --> 00:00:46.199
+Learning can resemble gelatin setting in a mold. Architecture
+constrains possible shapes; examples and loss guide
+
+00:00:46.199 --> 00:00:46.993
+optimization.
+
+00:00:47.243 --> 00:00:52.746
+Fixed neural weights define a computation, but its learned
+representation may be distributed.
+
+00:00:52.996 --> 00:00:57.257
+Fourier coefficients are not, in general, the network weights.
+
+00:00:57.957 --> 00:01:04.076
+This experiment trained a neural network with two forty-eight
+unit hyperbolic tangent hidden layers.
+
+00:01:04.326 --> 00:01:11.164
+Adam used one hundred twenty-eight training samples.
+Evaluation uses two hundred fifty-six separate points.
+
+00:01:11.864 --> 00:01:14.941
+These saved checkpoints are measured predictions.
+
+00:01:15.191 --> 00:01:20.334
+At two hundred updates, the broad pattern is close, while most
+of the ripple is missing.
+
+00:01:20.584 --> 00:01:24.415
+At thirty-two hundred, the learned curve is much closer.
+
+00:01:25.115 --> 00:01:31.953
+At two hundred, the measured coefficient errors are about zero
+point zero one eight and zero point two nine five.
+
+00:01:32.203 --> 00:01:37.939
+At thirty-two hundred, they are zero point zero one three and
+zero point zero zero nine.
+
+00:01:38.189 --> 00:01:41.439
+One observed run, not a universal learning law.
+
+00:01:42.139 --> 00:01:46.934
+Gradient search can approximate a target, but does not itself
+prove the contract.
+
+00:01:47.184 --> 00:01:54.243
+Our particle companion searches discrete candidates. Same
+semantic question, a different geometry of search.
+
