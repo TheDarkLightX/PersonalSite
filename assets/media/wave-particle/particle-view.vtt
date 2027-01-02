@@ -1,102 +1,102 @@
 WEBVTT
 
-00:00:00.280 --> 00:00:04.320
+00:00:00.220 --> 00:00:03.911
 Imagine panning for gold in an ocean of possible
 programs.
 
-00:00:04.560 --> 00:00:11.097
+00:00:04.161 --> 00:00:10.603
 A grammar can describe infinitely many finite programs.
 But time, memory and attention are limited.
 
-00:00:11.337 --> 00:00:15.679
+00:00:10.853 --> 00:00:14.693
 So we search individual candidates, and inspect only some
 of them.
 
-00:00:16.339 --> 00:00:23.583
+00:00:15.443 --> 00:00:21.630
 Suppose we want a program that adds two integers. On
 inputs two and three, it must return five.
 
-00:00:23.823 --> 00:00:29.048
+00:00:21.880 --> 00:00:26.125
 But a program returning the constant five would pass that
 single example.
 
-00:00:29.288 --> 00:00:33.909
+00:00:26.375 --> 00:00:30.510
 The contract is broader: for every pair of integers,
 return their sum.
 
-00:00:34.569 --> 00:00:41.570
+00:00:31.260 --> 00:00:38.001
 Now sift through candidate programs. Addition passes
 these cases. Subtraction fails on two and three.
 
-00:00:41.810 --> 00:00:48.280
+00:00:38.251 --> 00:00:44.872
 The constant five fails on zero and zero. A
 counterexample tells us why a candidate does not meet the
 
-00:00:48.280 --> 00:00:48.857
+00:00:44.872 --> 00:00:45.462
 contract.
 
-00:00:49.517 --> 00:00:56.102
+00:00:46.212 --> 00:00:52.840
 Constraints only help when they express the behavior we
 actually want. A weak constraint may let unwanted
 
-00:00:56.102 --> 00:00:57.168
+00:00:52.840 --> 00:00:53.913
 programs through.
 
-00:00:57.408 --> 00:01:03.845
+00:00:54.163 --> 00:01:01.119
 An overly restrictive one may discard a perfectly good
 implementation. Think of the criteria as selection
 
-00:01:03.845 --> 00:01:04.397
+00:01:01.119 --> 00:01:01.715
 pressure.
 
-00:01:05.057 --> 00:01:11.907
+00:01:02.465 --> 00:01:08.993
 X plus Y and Y plus X look different, but addition is
 commutative. They compute the same function.
 
-00:01:12.147 --> 00:01:19.581
+00:01:09.243 --> 00:01:16.644
 An e-graph groups expressions established as equal into
 an e-class. Search operates on syntax; the intended
 
-00:01:19.581 --> 00:01:21.040
+00:01:16.644 --> 00:01:18.097
 meaning is preserved.
 
-00:01:21.700 --> 00:01:27.877
+00:01:18.847 --> 00:01:24.308
 Once we find candidates that satisfy the contract, an
 objective helps us choose among them.
 
-00:01:28.117 --> 00:01:35.895
+00:01:24.558 --> 00:01:31.982
 Here we count syntax tree nodes. Both addition orders
 cost three; the expression with an extra zero costs five.
 
-00:01:36.135 --> 00:01:40.930
+00:01:32.232 --> 00:01:37.203
 The best of these candidates is a tie. Global optimality
 needs its own proof.
 
-00:01:41.590 --> 00:01:48.431
+00:01:37.953 --> 00:01:44.727
 Testing a finite set of examples can reveal a pattern,
 but it cannot establish this contract for every integer
 
-00:01:48.431 --> 00:01:48.742
+00:01:44.727 --> 00:01:45.035
 pair.
 
-00:01:48.982 --> 00:01:55.971
+00:01:45.285 --> 00:01:52.283
 A mathematical proof of commutativity and the identity
 law establishes the equalities for every integer.
 
-00:01:56.211 --> 00:01:59.613
+00:01:52.533 --> 00:01:55.562
 That is how proof gives the discovery staying power.
 
-00:02:00.273 --> 00:02:07.614
+00:01:56.312 --> 00:02:03.133
 In this particle view, we select one discrete program
 candidate. In the wave-like view, we can tune parameters
 
-00:02:07.614 --> 00:02:09.549
+00:02:03.133 --> 00:02:04.931
 to change a function's shape.
 
-00:02:09.789 --> 00:02:15.153
+00:02:05.181 --> 00:02:10.365
 Both can pursue the same intended behavior, but their
 search spaces and methods differ.
 
-00:02:15.393 --> 00:02:18.377
+00:02:10.615 --> 00:02:13.025
 The gold is always the behavior we want.
 
