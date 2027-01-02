@@ -1,244 +1,293 @@
 WEBVTT
 
-00:00:00.450 --> 00:00:08.598
-Water is made of molecules, yet wetness is a collective
-property. An individual molecule is not ordinarily described
+00:00:00.350 --> 00:00:02.133
+Think about a drop of water.
 
-00:00:08.598 --> 00:00:09.090
-as wet.
+00:00:02.133 --> 00:00:07.036
+We can describe its molecules, but calling one molecule wet
+misses the point.
 
-00:00:09.310 --> 00:00:17.203
-It is the same underlying system, seen at different scales. A
-macroscopic description can leave out molecular details.
+00:00:07.036 --> 00:00:09.137
+Wetness is a collective property.
 
-00:00:17.423 --> 00:00:25.161
-Could programs have different forms too? Imagine a discrete
-program and a wave-like representation, borrowing an analogy
+00:00:09.317 --> 00:00:12.411
+When we change scales, we can leave out detail.
 
-00:00:25.161 --> 00:00:25.999
-from physics.
+00:00:12.411 --> 00:00:15.570
+Programs can have different representations too.
 
-00:00:26.219 --> 00:00:34.070
-Unlike coarse-graining, an exact change of basis can preserve
-every value. That is the mathematical idea we will explore.
+00:00:15.570 --> 00:00:20.837
+Think of a discrete program as particle-like and a basis
+expansion as wave-like.
 
-00:00:34.750 --> 00:00:40.083
-Start with a contract. Here is exclusive OR, or XOR, on two
-Boolean inputs.
+00:00:21.017 --> 00:00:25.021
+With an exact change of basis, the function can keep every
+value.
 
-00:00:40.303 --> 00:00:44.143
-Its answer is zero when the inputs agree, and one when they
-differ.
+00:00:25.021 --> 00:00:29.273
+That's a different mathematical move from averaging away
+information.
 
-00:00:44.363 --> 00:00:51.759
-Synthesis searches discrete program candidates and checks
-their behavior against the contract. Only a candidate
+00:00:29.917 --> 00:00:32.096
+Start with a tiny example: XOR.
 
-00:00:51.759 --> 00:00:54.625
-satisfying every required case is accepted.
+00:00:32.096 --> 00:00:33.291
+Give it two bits.
 
-00:00:54.845 --> 00:01:00.029
-This is the particle side of the analogy: a particular, exact
-computation.
+00:00:33.291 --> 00:00:37.298
+It returns zero when they agree and one when they differ.
 
-00:01:00.750 --> 00:01:08.281
-Between program syntax and numerical weights lies the semantic
-layer. Many expressions can denote the same function.
+00:00:37.478 --> 00:00:38.793
+That's our contract.
 
-00:01:08.501 --> 00:01:17.269
-An e-graph can group x plus x with two times x, using a sound
-arithmetic identity. Extraction chooses a representation
+00:00:38.793 --> 00:00:42.014
+In synthesis, we look through candidate programs.
 
-00:01:17.269 --> 00:01:19.423
-against a resource objective.
+00:00:42.014 --> 00:00:45.696
+A candidate either matches all four cases or it doesn't.
 
-00:01:19.643 --> 00:01:26.406
-From this common meaning, other coordinates can be explored.
-Fourier coefficients are one such representation.
+00:00:45.696 --> 00:00:48.325
+That's the particle side of the analogy.
 
-00:01:27.125 --> 00:01:32.330
-Now change coordinates. Encode a zero as plus one, and a one
-as minus one.
+00:00:48.958 --> 00:00:51.608
+A program can be written a lot of ways.
 
-00:01:32.550 --> 00:01:37.116
-Let s one and s two denote the signs associated with the two
-input bits.
+00:00:51.608 --> 00:00:57.044
+Over exact rational arithmetic, x plus x and two times x mean
+the same function.
 
-00:01:37.336 --> 00:01:46.458
-The sign-encoded XOR output is plus one, minus one, minus one,
-plus one. Notice that it is exactly the product of the two
+00:00:57.224 --> 00:01:01.941
+An e-graph can put those expressions in one class using a
+valid rewrite.
 
-00:01:46.458 --> 00:01:47.362
-input signs.
+00:01:01.941 --> 00:01:05.021
+Extraction picks a form using a cost objective.
 
-00:01:48.083 --> 00:01:52.499
-Here are four Walsh–Fourier basis patterns on the two-bit
-input space.
+00:01:05.021 --> 00:01:10.984
+We can look for other representations of that same meaning,
+including Fourier coefficients.
 
-00:01:52.719 --> 00:01:59.226
-One is constant. Two flip sign along a single input. The
-fourth flips sign according to their parity.
+00:01:11.625 --> 00:01:14.199
+Let's change how we write the bits.
 
-00:01:59.446 --> 00:02:06.995
-These are discrete analogues of frequency patterns. Any real-
-valued function on these four inputs is an exact weighted
+00:01:14.199 --> 00:01:15.817
+Zero becomes plus one.
 
-00:02:06.995 --> 00:02:09.089
-combination of the four patterns.
+00:01:15.817 --> 00:01:17.435
+One becomes minus one.
 
-00:02:09.792 --> 00:02:17.171
-To find a coefficient, multiply the function by its basis
-pattern at each of the four inputs, add the products, and
+00:01:17.435 --> 00:01:20.009
+Call the two signs s one and s two.
 
-00:02:17.171 --> 00:02:18.133
-divide by four.
+00:01:20.189 --> 00:01:26.589
+Read the signed XOR outputs in table order: plus one, minus
+one, minus one, plus one.
 
-00:02:18.353 --> 00:02:26.076
-For XOR in sign form, the first three coefficients are zero.
-The coefficient of s one times s two is one.
+00:01:26.589 --> 00:01:29.826
+That's just the product of the input signs.
 
-00:02:26.296 --> 00:02:34.379
-Reconstruction just adds the four weighted patterns. Only one
-survives. That is exactly the original sign-encoded truth
+00:01:30.458 --> 00:01:33.270
+Look at these four Walsh–Fourier patterns.
 
-00:02:34.379 --> 00:02:34.786
-table.
+00:01:33.270 --> 00:01:34.541
+One stays constant.
 
-00:02:35.006 --> 00:02:39.462
-No approximation. Four values, described by one active mode.
+00:01:34.541 --> 00:01:37.152
+Two make stripes, one along each input.
 
-00:02:40.167 --> 00:02:48.228
-A neural network can evaluate a weighted sum of feature
-activations. Suppose those activations compute our four basis
+00:01:37.152 --> 00:01:39.160
+The last makes a checkerboard.
 
-00:02:48.228 --> 00:02:49.468
-functions exactly.
+00:01:39.340 --> 00:01:42.185
+These are like frequencies for the little grid.
 
-00:02:49.688 --> 00:02:58.235
-Then choosing weights zero, zero, zero, one gives the sign-
-encoded XOR output. The binary output is recovered by
+00:01:42.185 --> 00:01:47.574
+Every real-valued function on those four inputs is an exact
+weighted sum of the patterns.
 
-00:02:58.235 --> 00:03:02.168
-subtracting that value from one and dividing by two.
+00:01:48.208 --> 00:01:53.569
+To find each coefficient, multiply the function and that
+pattern at all four points.
 
-00:03:02.388 --> 00:03:10.313
-The feature computations themselves have to be implemented and
-checked. A change of basis does not automatically compile
+00:01:53.569 --> 00:01:55.867
+Add the products and divide by four.
 
-00:03:10.313 --> 00:03:12.031
-every neural architecture.
+00:01:56.047 --> 00:02:00.660
+For signed XOR, the first three coefficients turn out to be
+zero.
 
-00:03:12.251 --> 00:03:20.001
-Other functions may combine several patterns. For example,
-weights one, two, minus one, zero yield the function shown
+00:02:00.660 --> 00:02:03.428
+The last is one, for s one times s two.
 
-00:03:20.001 --> 00:03:20.332
-here.
+00:02:03.608 --> 00:02:07.712
+To recover the function, add the weighted patterns back
+together.
 
-00:03:21.042 --> 00:03:29.461
-There is an important limit. On Boolean corners, exclusive OR
-equals a plus b minus two a b. It also equals the absolute
+00:02:07.712 --> 00:02:09.543
+Only that last mode survives.
 
-00:03:29.461 --> 00:03:31.004
-difference of a and b.
+00:02:09.543 --> 00:02:12.952
+We get precisely the signed truth table we began with.
 
-00:03:31.224 --> 00:03:38.810
-Both give the same four answers. But at the midpoint, where
-both inputs are one half, the first expression gives one half
+00:02:13.583 --> 00:02:19.258
+Suppose the four feature activations in a neural network
+compute those patterns exactly.
 
-00:03:38.810 --> 00:03:40.440
-and the second gives zero.
+00:02:19.438 --> 00:02:25.220
+Set the readout weights to zero, zero, zero, one, and the sum
+returns signed XOR.
 
-00:03:40.660 --> 00:03:48.447
-Exact equivalence is always relative to the specified domain
-and behavior. The contract tells us which equivalence matters.
+00:02:25.220 --> 00:02:30.574
+For the original bit, subtract the signed value from one and
+divide by two.
 
-00:03:49.167 --> 00:03:54.159
-The research question is how to discover useful reformulations
-automatically.
+00:02:30.754 --> 00:02:33.931
+We still have to implement the features and check them.
 
-00:03:54.379 --> 00:04:00.858
-Start with a contract. Search for a representation that
-preserves it, synthesize weights that implement the
+00:02:33.931 --> 00:02:37.858
+A different basis doesn't give us a compiler for every
+architecture.
 
-00:04:00.858 --> 00:04:04.491
-computation, and independently check the resulting behavior.
+00:02:38.038 --> 00:02:40.788
+Other functions can mix several patterns.
 
-00:04:04.711 --> 00:04:10.385
-A successful method can then become a reusable mathematical
-tool for a future problem.
+00:02:40.788 --> 00:02:45.216
+Try weights one, two, minus one, zero, like the example on
+screen.
 
-00:04:10.605 --> 00:04:18.825
-Synthesis finds a program. Representation search asks whether
-there is another space in which the exact same problem becomes
+00:02:45.833 --> 00:02:53.791
+Now try two expressions for Boolean XOR: a plus b minus twice
+their product, and the absolute difference of a and b.
 
-00:04:18.825 --> 00:04:19.885
-easier to solve.
+00:02:53.971 --> 00:02:55.928
+Check them at the four corners.
 
-00:04:20.583 --> 00:04:25.127
-Training is like pouring liquid Jell-O into a shaped bowl and
-letting it set.
+00:02:55.928 --> 00:02:56.623
+They agree.
 
-00:04:25.347 --> 00:04:30.339
-Architecture constrains possible shapes. Examples and loss
-guide the fitting.
+00:02:56.623 --> 00:03:01.800
+But halfway along both axes, one expression gives a half and
+the other gives zero.
 
-00:04:30.559 --> 00:04:33.631
-A fit does not prove behavior on unseen inputs.
+00:03:01.980 --> 00:03:04.268
+The contract says which inputs count.
 
-00:04:33.851 --> 00:04:39.291
-Exact synthesis constructs weights to meet a contract, then
-independently checks the result.
+00:03:04.268 --> 00:03:08.721
+Equality on the Boolean grid doesn't establish equality
+everywhere else.
 
-00:04:40.000 --> 00:04:41.664
-Take the bit string shown here.
+00:03:09.333 --> 00:03:12.869
+A lot of the research is about finding useful coordinates.
 
-00:04:41.884 --> 00:04:46.663
-Read it as unsigned binary: sixty-five. Read it as ASCII:
-capital A.
+00:03:12.869 --> 00:03:17.013
+Start with a contract and look for representations that
+preserve it.
 
-00:04:46.883 --> 00:04:50.445
-The bits don't change. The convention determines what they
-mean.
+00:03:17.193 --> 00:03:20.046
+Synthesize weights that realize the behavior.
 
-00:04:51.167 --> 00:04:58.527
-Bitcoin's ledger records confirmed transactions; nodes
-validate blocks and transactions against protocol rules.
+00:03:20.046 --> 00:03:22.201
+Check those weights independently.
 
-00:04:58.747 --> 00:05:06.725
-Economic value and social meaning also depend on human
-conventions. Protocol validity is not the same as value.
+00:03:22.201 --> 00:03:26.004
+And if the reformulation works, save it for another problem.
 
-00:05:07.417 --> 00:05:13.241
-John Searle's Chinese Room asks whether following symbolic
-rules entails understanding.
+00:03:26.184 --> 00:03:29.156
+Synthesis asks which program meets the contract.
 
-00:05:13.461 --> 00:05:19.114
-The systems reply suggests that a whole system might
-understand, even if a part does not.
+00:03:29.156 --> 00:03:35.101
+Representation search is a different question: where would
+that same problem be easier to solve?
 
-00:05:19.334 --> 00:05:23.579
-Think back to water and wetness. This is an analogy, not a
-verdict.
+00:03:35.750 --> 00:03:36.947
+Think about Jell-O.
 
-00:05:24.292 --> 00:05:31.832
-Gödel's incompleteness theorems limit provability in
-consistent, effectively axiomatized theories sufficiently
+00:03:36.947 --> 00:03:40.222
+Pour the liquid into a shaped bowl, then let it set.
 
-00:05:31.832 --> 00:05:33.614
-expressive for arithmetic.
+00:03:40.222 --> 00:03:44.632
+In training, the architecture limits the shapes a network can
+express.
 
-00:05:33.834 --> 00:05:41.514
-Undecidability rules out a general algorithm for equivalence
-of arbitrary programs in a Turing-complete language.
+00:03:44.812 --> 00:03:51.004
+Examples and loss guide the fit, which doesn't prove how the
+network will behave on an unseen input.
 
-00:05:41.734 --> 00:05:45.660
-But our specific, finite XOR equivalence is still provable.
+00:03:51.004 --> 00:03:56.268
+With exact synthesis, we construct the weights for the
+contract and check the result.
 
-00:05:46.375 --> 00:05:49.404
-This mental model is itself an approximation.
+00:03:56.917 --> 00:03:59.039
+Look at the eight bits on screen.
 
-00:05:49.624 --> 00:05:55.683
-I refine it against mathematics, keeping the distinctions that
-survive and correcting those that fail.
+00:03:59.039 --> 00:04:03.026
+Read them as an unsigned binary number and you get sixty-five.
+
+00:04:03.026 --> 00:04:05.727
+Treat them as ASCII and you get capital A.
+
+00:04:05.907 --> 00:04:06.488
+Same bits.
+
+00:04:06.488 --> 00:04:09.278
+Which meaning you get depends on the convention.
+
+00:04:09.917 --> 00:04:11.216
+Think about Bitcoin.
+
+00:04:11.216 --> 00:04:15.569
+Its nodes check transactions and blocks against the protocol
+rules.
+
+00:04:15.569 --> 00:04:18.493
+Confirmed transactions form a ledger history.
+
+00:04:18.673 --> 00:04:23.834
+How much that currency is worth to people also depends on
+human conventions.
+
+00:04:23.834 --> 00:04:27.569
+A valid transaction doesn't tell us its economic value.
+
+00:04:28.208 --> 00:04:33.968
+John Searle's Chinese Room asks whether following rules for
+symbols amounts to understanding.
+
+00:04:34.148 --> 00:04:37.865
+The systems reply shifts the question to the whole room.
+
+00:04:37.865 --> 00:04:44.170
+Perhaps understanding belongs to the system, just as wetness
+belongs to water at another scale.
+
+00:04:44.170 --> 00:04:46.692
+That analogy leaves the question open.
+
+00:04:47.333 --> 00:04:49.880
+There are mathematical limits as well.
+
+00:04:49.880 --> 00:04:57.656
+Gödel's incompleteness theorems place limits on provability
+within consistent, effectively axiomatized theories rich
+
+00:04:57.656 --> 00:04:59.131
+enough for arithmetic.
+
+00:04:59.311 --> 00:05:06.602
+And there's no general decision algorithm for equivalence of
+arbitrary programs in a Turing-complete language.
+
+00:05:06.602 --> 00:05:11.705
+We can still prove specific equivalences, like our little
+finite XOR example.
+
+00:05:12.333 --> 00:05:16.669
+The whole analogy is itself a mental model, a kind of
+approximation.
+
+00:05:16.669 --> 00:05:18.965
+Keep testing it against mathematics.
+
+00:05:18.965 --> 00:05:21.197
+Where part of it breaks, change it.
 

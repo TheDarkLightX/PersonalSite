@@ -1,102 +1,104 @@
 WEBVTT
 
-00:00:00.220 --> 00:00:03.911
-Imagine panning for gold in an ocean of possible
-programs.
+00:00:00.220 --> 00:00:06.428
+I think of program search as panning for gold. There may
+be infinitely many finite programs we could write.
 
-00:00:04.161 --> 00:00:10.603
-A grammar can describe infinitely many finite programs.
-But time, memory and attention are limited.
+00:00:06.678 --> 00:00:11.691
+We have limited time and memory. So we can only look at
+some of the possible programs.
 
-00:00:10.853 --> 00:00:14.693
-So we search individual candidates, and inspect only some
-of them.
+00:00:12.441 --> 00:00:17.561
+Say we're trying to find a program that adds two numbers.
+Two plus three should give us five.
 
-00:00:15.443 --> 00:00:21.630
-Suppose we want a program that adds two integers. On
-inputs two and three, it must return five.
+00:00:17.811 --> 00:00:24.684
+A program that always returns five would work for that
+example, too. We want the sum to be right for every pair
 
-00:00:21.880 --> 00:00:26.125
-But a program returning the constant five would pass that
-single example.
+00:00:24.684 --> 00:00:25.427
+of integers.
 
-00:00:26.375 --> 00:00:30.510
-The contract is broader: for every pair of integers,
-return their sum.
+00:00:26.177 --> 00:00:33.491
+Try a few more examples. Subtraction falls out as soon as
+we give it two and three. And that constant five doesn't
 
-00:00:31.260 --> 00:00:38.001
-Now sift through candidate programs. Addition passes
-these cases. Subtraction fails on two and three.
+00:00:33.491 --> 00:00:35.031
+work for zero plus zero.
 
-00:00:38.251 --> 00:00:44.872
-The constant five fails on zero and zero. A
-counterexample tells us why a candidate does not meet the
+00:00:35.281 --> 00:00:42.136
+So we've eliminated two candidates. The others pass these
+tests, but we'd need more than a few examples to prove
 
-00:00:44.872 --> 00:00:45.462
-contract.
+00:00:42.136 --> 00:00:43.299
+the whole contract.
 
-00:00:46.212 --> 00:00:52.840
-Constraints only help when they express the behavior we
-actually want. A weak constraint may let unwanted
+00:00:44.049 --> 00:00:49.768
+Think of constraints as something like evolutionary
+pressure. They're telling us which programs get to
 
-00:00:52.840 --> 00:00:53.913
-programs through.
+00:00:49.768 --> 00:00:50.833
+survive the search.
 
-00:00:54.163 --> 00:01:01.119
-An overly restrictive one may discard a perfectly good
-implementation. Think of the criteria as selection
+00:00:51.083 --> 00:00:57.397
+If the constraints are too weak, we keep things we didn't
+want. If they're too strict, we might throw away a
 
-00:01:01.119 --> 00:01:01.715
-pressure.
+00:00:57.397 --> 00:00:58.742
+perfectly good program.
 
-00:01:02.465 --> 00:01:08.993
-X plus Y and Y plus X look different, but addition is
-commutative. They compute the same function.
+00:00:59.492 --> 00:01:06.706
+Look at these two expressions. X plus Y, and Y plus X. If
+we're adding integers, the order doesn't change the
 
-00:01:09.243 --> 00:01:16.644
-An e-graph groups expressions established as equal into
-an e-class. Search operates on syntax; the intended
+00:01:06.706 --> 00:01:07.169
+answer.
 
-00:01:16.644 --> 00:01:18.097
-meaning is preserved.
+00:01:07.419 --> 00:01:13.908
+An e-graph lets us group expressions we've established
+are equal. We can work on different forms of a program
 
-00:01:18.847 --> 00:01:24.308
-Once we find candidates that satisfy the contract, an
-objective helps us choose among them.
+00:01:13.908 --> 00:01:15.931
+while preserving what it computes.
 
-00:01:24.558 --> 00:01:31.982
-Here we count syntax tree nodes. Both addition orders
-cost three; the expression with an extra zero costs five.
+00:01:16.681 --> 00:01:23.461
+The gold is the behavior we wanted. But what if we have
+several programs with that behavior? We can pick a cost,
 
-00:01:32.232 --> 00:01:37.203
-The best of these candidates is a tie. Global optimality
-needs its own proof.
+00:01:23.461 --> 00:01:26.004
+like the number of nodes in a syntax tree.
 
-00:01:37.953 --> 00:01:44.727
-Testing a finite set of examples can reveal a pattern,
-but it cannot establish this contract for every integer
+00:01:26.254 --> 00:01:33.090
+Both orders of addition use three nodes. Adding an extra
+zero takes five. So the first two are tied, among the
 
-00:01:44.727 --> 00:01:45.035
-pair.
+00:01:33.090 --> 00:01:34.830
+candidates we're looking at.
 
-00:01:45.285 --> 00:01:52.283
-A mathematical proof of commutativity and the identity
-law establishes the equalities for every integer.
+00:01:35.580 --> 00:01:41.321
+This is the distinction I want to make with Sift and
+SiftProve. Testing helps us sift through the
 
-00:01:52.533 --> 00:01:55.562
-That is how proof gives the discovery staying power.
+00:01:41.321 --> 00:01:44.753
+possibilities, and proof gives what we find staying
+power.
 
-00:01:56.312 --> 00:02:03.133
-In this particle view, we select one discrete program
-candidate. In the wave-like view, we can tune parameters
+00:01:45.003 --> 00:01:51.776
+For integers, commutativity and the identity law tell us
+the expressions are equal for every possible input. We
 
-00:02:03.133 --> 00:02:04.931
-to change a function's shape.
+00:01:51.776 --> 00:01:53.729
+don't have to keep testing them.
 
-00:02:05.181 --> 00:02:10.365
-Both can pursue the same intended behavior, but their
-search spaces and methods differ.
+00:01:54.479 --> 00:02:01.421
+That's my particle view of a program. We're searching for
+particular symbolic expressions. In the wave-like view,
 
-00:02:10.615 --> 00:02:13.025
-The gold is always the behavior we want.
+00:02:01.421 --> 00:02:05.721
+we can change parameters and gradually change the shape
+of a function.
+
+00:02:05.971 --> 00:02:11.219
+The search looks quite different. In either case, what I
+care about is the behavior we get.
 
