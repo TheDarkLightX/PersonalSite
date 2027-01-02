@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:03.593
+All eight dominoes begin standing. That's our base case.
+
+00:00:04.600 --> 00:00:06.989
+At each step, exactly one more falls.
+
+00:00:08.000 --> 00:00:11.435
+If the first n have fallen, the next step makes n plus one.
+
+00:00:14.100 --> 00:00:17.257
+By induction, after eight steps, all eight have fallen.
+
+00:00:17.600 --> 00:00:23.829
+Zoom out, and the cascade becomes a moving front: a computation described by one tiny rule.
+

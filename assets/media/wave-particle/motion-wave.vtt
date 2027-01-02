@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:01.503
+Two simple waves.
+
+00:00:01.643 --> 00:00:04.864
+Turn up the first coefficient. A broad wave appears.
+
+00:00:05.400 --> 00:00:08.237
+Turn up the second. Five fine ripples join it.
+
+00:00:10.400 --> 00:00:13.451
+Change the coefficients, and their sum changes shape.
+
+00:00:13.950 --> 00:00:17.705
+These are Fourier coefficients, not arbitrary neural weights.
+
